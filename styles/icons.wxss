@@ -1,0 +1,565 @@
+/* ==================== 图标样式 ==================== */
+
+/* 基础图标样式 */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: inherit;
+  line-height: 1;
+}
+
+/* ==================== 功能图标 ==================== */
+
+/* 首页相关 */
+.icon-home {
+  color: #1677FF;
+}
+
+.icon-home::after {
+  content: '🏠';
+}
+
+.icon-dashboard {
+  color: #2196F3;
+}
+
+.icon-dashboard::after {
+  content: '📊';
+}
+
+/* 用户相关 */
+.icon-user {
+  color: #FF9800;
+}
+
+.icon-user::after {
+  content: '👤';
+}
+
+.icon-profile {
+  color: #9C27B0;
+}
+
+.icon-profile::after {
+  content: '👨‍💼';
+}
+
+.icon-settings {
+  color: #607D8B;
+}
+
+.icon-settings::after {
+  content: '⚙️';
+}
+
+/* 饮食相关 */
+.icon-food {
+  color: #FF5722;
+}
+
+.icon-food::after {
+  content: '🍽️';
+}
+
+.icon-apple {
+  color: #F44336;
+}
+
+.icon-apple::after {
+  content: '🍎';
+}
+
+.icon-vegetable {
+  color: #1677FF;
+}
+
+.icon-vegetable::after {
+  content: '🥬';
+}
+
+.icon-meat {
+  color: #D32F2F;
+}
+
+.icon-meat::after {
+  content: '🥩';
+}
+
+.icon-fish {
+  color: #1976D2;
+}
+
+.icon-fish::after {
+  content: '🐟';
+}
+
+.icon-grain {
+  color: #FFA000;
+}
+
+.icon-grain::after {
+  content: '🌾';
+}
+
+.icon-dairy {
+  color: #FFF9C4;
+}
+
+.icon-dairy::after {
+  content: '🥛';
+}
+
+.icon-nuts {
+  color: #8D6E63;
+}
+
+.icon-nuts::after {
+  content: '🥜';
+}
+
+/* 营养相关 */
+.icon-nutrition {
+  color: #E91E63;
+}
+
+.icon-nutrition::after {
+  content: '🧬';
+}
+
+.icon-calories {
+  color: #FF5722;
+}
+
+.icon-calories::after {
+  content: '🔥';
+}
+
+.icon-protein {
+  color: #1677FF;
+}
+
+.icon-protein::after {
+  content: '💪';
+}
+
+.icon-vitamin {
+  color: #FF9800;
+}
+
+.icon-vitamin::after {
+  content: '💊';
+}
+
+.icon-water {
+  color: #2196F3;
+}
+
+.icon-water::after {
+  content: '💧';
+}
+
+/* 健康相关 */
+.icon-heart {
+  color: #E91E63;
+}
+
+.icon-heart::after {
+  content: '❤️';
+}
+
+.icon-health {
+  color: #1677FF;
+}
+
+.icon-health::after {
+  content: '🏥';
+}
+
+.icon-fitness {
+  color: #FF9800;
+}
+
+.icon-fitness::after {
+  content: '💪';
+}
+
+.icon-weight {
+  color: #607D8B;
+}
+
+.icon-weight::after {
+  content: '⚖️';
+}
+
+.icon-target {
+  color: #9C27B0;
+}
+
+.icon-target::after {
+  content: '🎯';
+}
+
+/* 记录相关 */
+.icon-record {
+  color: #2196F3;
+}
+
+.icon-record::after {
+  content: '📝';
+}
+
+.icon-history {
+  color: #607D8B;
+}
+
+.icon-history::after {
+  content: '📚';
+}
+
+.icon-calendar {
+  color: #FF9800;
+}
+
+.icon-calendar::after {
+  content: '📅';
+}
+
+.icon-clock {
+  color: #9C27B0;
+}
+
+.icon-clock::after {
+  content: '🕐';
+}
+
+.icon-timer {
+  color: #E91E63;
+}
+
+.icon-timer::after {
+  content: '⏱️';
+}
+
+/* 推荐相关 */
+.icon-recommend {
+  color: #1677FF;
+}
+
+.icon-recommend::after {
+  content: '👍';
+}
+
+.icon-star {
+  color: #FFD700;
+}
+
+.icon-star::after {
+  content: '⭐';
+}
+
+.icon-like {
+  color: #E91E63;
+}
+
+.icon-like::after {
+  content: '❤️';
+}
+
+.icon-favorite {
+  color: #FF9800;
+}
+
+.icon-favorite::after {
+  content: '⭐';
+}
+
+.icon-share {
+  color: #2196F3;
+}
+
+.icon-share::after {
+  content: '📤';
+}
+
+/* 知识相关 */
+.icon-book {
+  color: #795548;
+}
+
+.icon-book::after {
+  content: '📖';
+}
+
+.icon-article {
+  color: #607D8B;
+}
+
+.icon-article::after {
+  content: '📄';
+}
+
+.icon-video {
+  color: #E91E63;
+}
+
+.icon-video::after {
+  content: '🎥';
+}
+
+.icon-education {
+  color: #1677FF;
+}
+
+.icon-education::after {
+  content: '🎓';
+}
+
+.icon-tip {
+  color: #FF9800;
+}
+
+.icon-tip::after {
+  content: '💡';
+}
+
+/* 操作相关 */
+.icon-search {
+  color: #607D8B;
+}
+
+.icon-search::after {
+  content: '🔍';
+}
+
+.icon-filter {
+  color: #9C27B0;
+}
+
+.icon-filter::after {
+  content: '🔧';
+}
+
+.icon-sort {
+  color: #607D8B;
+}
+
+.icon-sort::after {
+  content: '↕️';
+}
+
+.icon-add {
+  color: #1677FF;
+}
+
+.icon-add::after {
+  content: '➕';
+}
+
+.icon-edit {
+  color: #2196F3;
+}
+
+.icon-edit::after {
+  content: '✏️';
+}
+
+.icon-delete {
+  color: #F44336;
+}
+
+.icon-delete::after {
+  content: '🗑️';
+}
+
+.icon-save {
+  color: #1677FF;
+}
+
+.icon-save::after {
+  content: '💾';
+}
+
+.icon-check {
+  color: #1677FF;
+}
+
+.icon-check::after {
+  content: '✓';
+}
+
+.icon-close {
+  color: #F44336;
+}
+
+.icon-close::after {
+  content: '✕';
+}
+
+/* 导航相关 */
+.icon-back {
+  color: #607D8B;
+}
+
+.icon-back::after {
+  content: '←';
+}
+
+.icon-forward {
+  color: #607D8B;
+}
+
+.icon-forward::after {
+  content: '→';
+}
+
+.icon-up {
+  color: #607D8B;
+}
+
+.icon-up::after {
+  content: '↑';
+}
+
+.icon-down {
+  color: #607D8B;
+}
+
+.icon-down::after {
+  content: '↓';
+}
+
+.icon-menu {
+  color: #607D8B;
+}
+
+.icon-menu::after {
+  content: '☰';
+}
+
+/* 状态相关 */
+.icon-success {
+  color: #1677FF;
+}
+
+.icon-success::after {
+  content: '✓';
+}
+
+.icon-warning {
+  color: #FF9800;
+}
+
+.icon-warning::after {
+  content: '⚠️';
+}
+
+.icon-error {
+  color: #F44336;
+}
+
+.icon-error::after {
+  content: '❌';
+}
+
+.icon-info {
+  color: #2196F3;
+}
+
+.icon-info::after {
+  content: 'ℹ️';
+}
+
+.icon-loading {
+  color: #607D8B;
+}
+
+.icon-loading::after {
+  content: '⏳';
+}
+
+/* ==================== 图标尺寸 ==================== */
+
+.icon-xs {
+  font-size: 12px;
+}
+
+.icon-sm {
+  font-size: 14px;
+}
+
+.icon-md {
+  font-size: 16px;
+}
+
+.icon-lg {
+  font-size: 20px;
+}
+
+.icon-xl {
+  font-size: 24px;
+}
+
+.icon-xxl {
+  font-size: 32px;
+}
+
+/* ==================== 图标动画 ==================== */
+
+.icon-spin {
+  animation: icon-spin 1s linear infinite;
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.icon-pulse {
+  animation: icon-pulse 1s ease-in-out infinite;
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.icon-bounce {
+  animation: icon-bounce 1s ease-in-out infinite;
+}
+
+@keyframes icon-bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+/* ==================== 响应式图标 ==================== */
+
+@media (max-width: 400px) {
+  .icon-lg {
+    font-size: 18px;
+  }
+  
+  .icon-xl {
+    font-size: 22px;
+  }
+  
+  .icon-xxl {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "康禾健康饮食助手",
+  "navigationBarBackgroundColor": "#1677FF",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f8f9fa",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light"
+}

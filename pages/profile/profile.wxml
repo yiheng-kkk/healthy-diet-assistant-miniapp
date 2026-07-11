@@ -1,0 +1,86 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-info-card card">
+    <view class="card-body">
+      <view class="user-avatar">
+        <image src="{{userInfo.avatar || '/images/IMG_2544.jpg'}}" class="avatar-image"></image>
+      </view>
+      <view class="user-details">
+        <view class="username">{{userInfo.nickname || '未设置昵称'}}</view>
+        <view class="user-status">{{userInfo.healthGoal || '设置健康目标'}}</view>
+      </view>
+      <view class="edit-profile" bindtap="editProfile">
+        <text class="edit-text">编辑</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康数据概览 -->
+  <view class="health-overview">
+    <view class="section-title">健康概览</view>
+    <view class="health-stats card">
+      <view class="card-body">
+        <view class="stats-grid">
+          <view class="stat-item">
+            <view class="stat-value">{{healthData.bmi || '--'}}</view>
+            <view class="stat-label">BMI</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{healthData.weight || '--'}}kg</view>
+            <view class="stat-label">体重</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{healthData.height || '--'}}cm</view>
+            <view class="stat-label">身高</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{healthData.age || '--'}}岁</view>
+            <view class="stat-label">年龄</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-list">
+      <view class="menu-item list-item" bindtap="navigateToSettings">
+        <view class="menu-icon">⚙️</view>
+        <view class="menu-content">
+          <view class="menu-title">个人设置</view>
+          <view class="menu-desc">修改个人信息和偏好</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item list-item" bindtap="navigateToReports">
+        <view class="menu-icon">📊</view>
+        <view class="menu-content">
+          <view class="menu-title">健康报告</view>
+          <view class="menu-desc">查看饮食分析和建议</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item list-item" bindtap="navigateToHistory">
+        <view class="menu-icon">📝</view>
+        <view class="menu-content">
+          <view class="menu-title">饮食历史</view>
+          <view class="menu-desc">查看历史记录</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item list-item" bindtap="navigateToAbout">
+        <view class="menu-icon">ℹ️</view>
+        <view class="menu-content">
+          <view class="menu-title">关于我们</view>
+          <view class="menu-desc">应用信息和帮助</view>
+        </view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+  </view>
+</view>

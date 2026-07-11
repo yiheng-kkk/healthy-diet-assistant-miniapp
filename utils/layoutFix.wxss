@@ -1,0 +1,106 @@
+/* 全局布局修复样式 */
+
+/* 确保所有容器都有正确的对齐 */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* 修复卡片布局 */
+.card, .overview-card, .weight-card, .action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 修复行布局 */
+.action-row, .nutrition-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20rpx;
+}
+
+/* 修复网格布局 */
+.nutrition-stats .nutrition-item,
+.action-row .action-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 修复图片容器 */
+.image-container, .recipe-image, .food-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 修复文本对齐 */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* 修复垂直居中 */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-around {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+/* 修复间距 */
+.margin-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 修复响应式布局 */
+@media screen and (max-width: 750rpx) {
+  .action-row {
+    flex-direction: column;
+    gap: 16rpx;
+  }
+  
+  .action-card {
+    width: 100%;
+  }
+}
+
+/* 修复滚动视图 */
+.scroll-view {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.scroll-item {
+  display: inline-block;
+  vertical-align: top;
+}

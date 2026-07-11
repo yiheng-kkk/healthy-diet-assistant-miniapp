@@ -1,0 +1,20 @@
+{
+  "name": "recommendation",
+  "version": "1.0.0",
+  "description": "推荐系统云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "recommendation",
+    "diet",
+    "nutrition",
+    "wechat-miniprogram"
+  ],
+  "author": "",
+  "license": "MIT"
+}

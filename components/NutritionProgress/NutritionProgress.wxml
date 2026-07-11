@@ -1,0 +1,24 @@
+<view class="nutrition-progress {{type}}">
+  <view class="progress-header">
+    <view class="progress-label">{{label}}</view>
+    <view class="progress-value">
+      <text class="current-value">{{currentValue}}</text>
+      <text class="unit">{{unit}}</text>
+      <text class="target-value" wx:if="{{showTarget}}"> / {{targetValue}}{{unit}}</text>
+    </view>
+  </view>
+  
+  <view class="progress-bar-container">
+    <view class="progress-bar">
+      <view class="progress-fill {{status}}" style="width: {{percentage}}%"></view>
+      <view class="progress-indicator" style="left: {{percentage}}%" wx:if="{{showIndicator}}"></view>
+    </view>
+  </view>
+  
+  <view class="progress-footer" wx:if="{{showFooter}}">
+    <view class="progress-status">
+      <text class="status-text {{status}}">{{statusText}}</text>
+    </view>
+    <view class="progress-percentage">{{percentage}}%</view>
+  </view>
+</view>

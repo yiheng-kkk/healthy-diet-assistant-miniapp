@@ -1,0 +1,335 @@
+/* pages/reports/reports.wxss */
+
+.time-range-selector {
+  margin-bottom: 30rpx;
+}
+
+.health-score {
+  margin-bottom: 30rpx;
+}
+
+.score-card .card-body {
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.score-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1677FF, #4096FF);
+  color: white;
+}
+
+.score-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.score-grade {
+  font-size: 20rpx;
+  margin-top: 5rpx;
+}
+
+.score-description {
+  flex: 1;
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.section-action {
+  font-size: 24rpx;
+  color: #1677FF;
+  font-weight: normal;
+}
+
+.range-tabs {
+  display: flex;
+  gap: 10rpx;
+}
+
+.range-tab {
+  flex: 1;
+  padding: 20rpx;
+  text-align: center;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.range-tab.active {
+  background: #1677FF;
+  color: white;
+}
+
+.nutrition-overview {
+  margin-bottom: 30rpx;
+}
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.overview-card {
+  text-align: center;
+}
+
+.overview-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1677FF;
+  margin-bottom: 8rpx;
+}
+
+.overview-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.overview-trend {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.overview-trend.up {
+  color: #f44336;
+}
+
+.overview-trend.down {
+  color: #1677FF;
+}
+
+.diet-analysis {
+  margin-bottom: 30rpx;
+}
+
+.analysis-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.analysis-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.analysis-item:last-child {
+  border-bottom: none;
+}
+
+.analysis-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.analysis-value {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.health-suggestions {
+  margin-bottom: 30rpx;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.suggestion-item .card-body {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.suggestion-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.suggestion-content {
+  flex: 1;
+}
+
+.suggestion-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.suggestion-desc {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.suggestion-priority {
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.priority-high {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.priority-medium {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.priority-low {
+  background: #e8f5e8;
+  color: #1677FF;
+}
+
+.nutrition-chart {
+  margin-bottom: 30rpx;
+}
+
+.chart-container {
+  min-height: 300rpx;
+}
+
+.chart-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+  color: #999;
+}
+
+.chart-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.chart-text {
+  font-size: 28rpx;
+}
+
+.export-section {
+  margin-bottom: 40rpx;
+}.simpl
+e-chart {
+  padding: 20rpx;
+}
+
+.chart-title {
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.trend-line {
+  position: relative;
+  height: 200rpx;
+  border-bottom: 2rpx solid #e0e0e0;
+  margin: 20rpx 0;
+}
+
+.trend-point {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.point-value {
+  background: #1677FF;
+  color: white;
+  padding: 8rpx 12rpx;
+  border-radius: 16rpx;
+  font-size: 20rpx;
+  margin-bottom: 10rpx;
+  white-space: nowrap;
+}
+
+.point-date {
+  font-size: 18rpx;
+  color: #999;
+  transform: rotate(-45deg);
+  margin-top: 10rpx;
+}
+
+.action-section {
+  margin: 30rpx 0;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-buttons .btn {
+  flex: 1;
+  margin: 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.3;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+}
+
+.empty-state .btn {
+  min-width: 200rpx;
+}

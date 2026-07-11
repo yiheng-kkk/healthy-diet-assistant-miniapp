@@ -1,0 +1,182 @@
+/* 健康卡片组件样式 */
+.health-card {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-light);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.health-card:active {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* 卡片类型 */
+.health-card.primary {
+  border-left: 4px solid var(--primary-color);
+}
+
+.health-card.primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary-gradient);
+}
+
+.health-card.secondary {
+  border-left: 4px solid var(--secondary-color);
+}
+
+.health-card.accent {
+  border-left: 4px solid var(--accent-color);
+}
+
+.health-card.success {
+  border-left: 4px solid var(--success-color);
+  background: linear-gradient(135deg, #ffffff 0%, #f1f8e9 100%);
+}
+
+.health-card.warning {
+  border-left: 4px solid var(--warning-color);
+  background: linear-gradient(135deg, #ffffff 0%, #fff8e1 100%);
+}
+
+.health-card.error {
+  border-left: 4px solid var(--error-color);
+  background: linear-gradient(135deg, #ffffff 0%, #ffebee 100%);
+}
+
+/* 卡片尺寸 */
+.health-card.small {
+  padding: var(--spacing-sm);
+}
+
+.health-card.large {
+  padding: var(--spacing-lg);
+}
+
+/* 卡片头部 */
+.health-card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.health-card-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-light);
+  border-radius: var(--radius-round);
+}
+
+.icon-image {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.health-card-title {
+  flex: 1;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+}
+
+.health-card-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+/* 卡片内容 */
+.health-card-content {
+  flex: 1;
+}
+
+/* 卡片底部 */
+.health-card-footer {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--divider-color);
+}
+
+/* 卡片徽章 */
+.health-card-badge {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background-color: var(--accent-color);
+  color: var(--text-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-large);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  box-shadow: var(--shadow-light);
+}
+
+.badge-text {
+  line-height: 1;
+}
+
+/* 特殊效果 */
+.health-card.gradient {
+  background: var(--primary-gradient);
+  color: var(--text-white);
+  border: none;
+}
+
+.health-card.gradient .health-card-title,
+.health-card.gradient .health-card-subtitle {
+  color: var(--text-white);
+}
+
+.health-card.gradient .health-card-header {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.health-card.gradient .health-card-footer {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 营养数据卡片特殊样式 */
+.health-card.nutrition {
+  background: linear-gradient(135deg, #e8f5e8 0%, #ffffff 100%);
+}
+
+.health-card.nutrition .health-card-icon {
+  background: var(--primary-gradient);
+}
+
+/* 推荐卡片特殊样式 */
+.health-card.recommendation {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffffff 100%);
+  border-left-color: var(--accent-color);
+}
+
+.health-card.recommendation .health-card-icon {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+}
+
+/* 知识卡片特殊样式 */
+.health-card.knowledge {
+  background: linear-gradient(135deg, #e0f2f1 0%, #ffffff 100%);
+  border-left-color: var(--secondary-color);
+}
+
+.health-card.knowledge .health-card-icon {
+  background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+}

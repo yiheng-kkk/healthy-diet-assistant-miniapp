@@ -1,0 +1,165 @@
+<!-- pages/interaction-demo/interaction-demo.wxml -->
+<view class="container {{animationClass}}">
+  <view class="demo-section">
+    <view class="section-title">用户交互体验演示</view>
+    <view class="section-desc">展示优化后的用户交互组件和动画效果</view>
+  </view>
+
+  <!-- 加载状态演示 -->
+  <view class="demo-group card slide-in-up delay-100">
+    <view class="card-header">
+      <view class="card-title">加载状态</view>
+    </view>
+    <view class="card-body">
+      <view class="demo-buttons">
+        <button class="btn btn-outline btn-feedback" bindtap="showLoadingDemo" data-type="spinner">旋转加载</button>
+        <button class="btn btn-outline btn-feedback" bindtap="showLoadingDemo" data-type="wave">波浪加载</button>
+        <button class="btn btn-outline btn-feedback" bindtap="showLoadingDemo" data-type="pulse">脉冲加载</button>
+        <button class="btn btn-outline btn-feedback" bindtap="showLoadingDemo" data-type="skeleton">骨架屏</button>
+      </view>
+      
+      <!-- 加载组件演示 -->
+      <loading-state 
+        wx:if="{{showLoading}}"
+        type="{{loadingType}}"
+        text="加载中..."
+        show-text="{{true}}"
+        size="medium"
+        color="#1677FF"
+      />
+    </view>
+  </view>
+
+  <!-- 反馈提示演示 -->
+  <view class="demo-group card slide-in-up delay-200">
+    <view class="card-header">
+      <view class="card-title">反馈提示</view>
+    </view>
+    <view class="card-body">
+      <view class="demo-buttons">
+        <button class="btn btn-success btn-feedback" bindtap="showToastDemo" data-type="success">成功</button>
+        <button class="btn btn-error btn-feedback" bindtap="showToastDemo" data-type="error">错误</button>
+        <button class="btn btn-warning btn-feedback" bindtap="showToastDemo" data-type="warning">警告</button>
+        <button class="btn btn-info btn-feedback" bindtap="showToastDemo" data-type="info">信息</button>
+        <button class="btn btn-loading btn-feedback" bindtap="showToastDemo" data-type="loading">加载</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 对话框演示 -->
+  <view class="demo-group card slide-in-up delay-300">
+    <view class="card-header">
+      <view class="card-title">对话框</view>
+    </view>
+    <view class="card-body">
+      <view class="demo-buttons">
+        <button class="btn btn-primary btn-feedback" bindtap="showConfirmDemo">确认对话框</button>
+        <button class="btn btn-secondary btn-feedback" bindtap="showActionSheetDemo">操作菜单</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 表单输入演示 -->
+  <view class="demo-group card slide-in-up delay-400">
+    <view class="card-header">
+      <view class="card-title">增强表单</view>
+    </view>
+    <view class="card-body">
+      <enhanced-input
+        label="用户名"
+        placeholder="请输入用户名"
+        value="{{formData.username}}"
+        required="{{true}}"
+        clearable="{{true}}"
+        prefix-icon="user"
+        bind:input="onFormInput"
+        data-field="username"
+      />
+      
+      <enhanced-input
+        label="邮箱"
+        type="text"
+        placeholder="请输入邮箱地址"
+        value="{{formData.email}}"
+        required="{{true}}"
+        clearable="{{true}}"
+        prefix-icon="mail"
+        bind:input="onFormInput"
+        data-field="email"
+      />
+      
+      <enhanced-input
+        label="密码"
+        type="password"
+        placeholder="请输入密码"
+        value="{{formData.password}}"
+        required="{{true}}"
+        clearable="{{true}}"
+        prefix-icon="lock"
+        bind:input="onFormInput"
+        data-field="password"
+      />
+      
+      <enhanced-input
+        label="描述"
+        type="textarea"
+        placeholder="请输入描述信息"
+        value="{{formData.description}}"
+        show-count="{{true}}"
+        maxlength="200"
+        bind:input="onFormInput"
+        data-field="description"
+      />
+      
+      <button class="btn btn-primary btn-block btn-feedback" bindtap="validateForm">验证表单</button>
+    </view>
+  </view>
+
+  <!-- 动画演示 -->
+  <view class="demo-group card slide-in-up delay-500">
+    <view class="card-header">
+      <view class="card-title">动画效果</view>
+    </view>
+    <view class="card-body">
+      <view class="demo-buttons">
+        <button class="btn btn-outline btn-feedback" bindtap="playAnimation" data-animation="fade-in">淡入</button>
+        <button class="btn btn-outline btn-feedback" bindtap="playAnimation" data-animation="slide-in-up">上滑</button>
+        <button class="btn btn-outline btn-feedback" bindtap="playAnimation" data-animation="zoom-in">缩放</button>
+        <button class="btn btn-outline btn-feedback" bindtap="playAnimation" data-animation="bounce">弹跳</button>
+      </view>
+      
+      <view class="animation-demo-box {{animationClass}}">
+        <text>动画演示区域</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 触觉反馈演示 -->
+  <view class="demo-group card slide-in-up delay-600">
+    <view class="card-header">
+      <view class="card-title">触觉反馈</view>
+    </view>
+    <view class="card-body">
+      <view class="demo-buttons">
+        <button class="btn btn-outline btn-feedback" bindtap="hapticFeedbackDemo" data-type="light">轻微</button>
+        <button class="btn btn-outline btn-feedback" bindtap="hapticFeedbackDemo" data-type="medium">中等</button>
+        <button class="btn btn-outline btn-feedback" bindtap="hapticFeedbackDemo" data-type="heavy">强烈</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 工具函数演示 -->
+  <view class="demo-group card slide-in-up delay-700">
+    <view class="card-header">
+      <view class="card-title">工具函数</view>
+    </view>
+    <view class="card-body">
+      <view class="demo-buttons">
+        <button class="btn btn-outline btn-feedback" bindtap="checkNetworkDemo">网络检查</button>
+        <button class="btn btn-outline btn-feedback" bindtap="debouncedAction">防抖函数</button>
+        <button class="btn btn-outline btn-feedback" bindtap="throttledAction">节流函数</button>
+        <button class="btn btn-outline btn-feedback" bindtap="errorHandlingDemo">错误处理</button>
+      </view>
+    </view>
+  </view>
+</view>

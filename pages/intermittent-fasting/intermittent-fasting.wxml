@@ -1,0 +1,165 @@
+<!--pages/intermittent-fasting/intermittent-fasting.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar" style="height: {{deviceInfo.statusBarHeight}}px;"></view>
+  
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-icon">‹</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">轻断食计划</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 主要内容 -->
+  <scroll-view class="main-content" scroll-y="true">
+    <!-- 当前计划状态 -->
+    <view class="current-plan">
+      <view class="plan-header">
+        <text class="plan-title">今天 5:13</text>
+        <text class="plan-date">01/15 5:13</text>
+      </view>
+      
+      <!-- 圆形计时器 -->
+      <view class="timer-container">
+        <view class="timer-circle">
+          <canvas canvas-id="timerCanvas" class="timer-canvas"></canvas>
+          <view class="timer-content">
+            <view class="timer-icon">⭐</view>
+            <text class="timer-status">断食中</text>
+            <text class="timer-time">14:00:22</text>
+            <text class="timer-subtitle">距离时间 09:59:37</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 生理期提示 -->
+      <view class="period-notice">
+        <view class="notice-icon">👤</view>
+        <view class="notice-content">
+          <text class="notice-title">生理期 (14-16h)</text>
+          <text class="notice-desc">身体正在适应断食，身体可能会有的反应</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 计划选择 -->
+    <view class="plan-selection">
+      <text class="section-title">热门计划</text>
+      
+      <!-- 计划卡片 -->
+      <view class="plan-cards">
+        <view class="plan-card {{currentPlan === '14-10' ? 'active' : ''}}" bindtap="selectPlan" data-plan="14-10">
+          <view class="plan-badge">14-10</view>
+          <view class="plan-info">
+            <text class="plan-name">12-12</text>
+            <text class="plan-desc">新手体验计划</text>
+          </view>
+          <view class="plan-icon">
+            <image class="plan-image" src="/images/IMG_2566.PNG" mode="aspectFill"></image>
+          </view>
+        </view>
+
+        <view class="plan-card {{currentPlan === '16-8' ? 'active' : ''}}" bindtap="selectPlan" data-plan="16-8">
+          <view class="plan-badge">16-8</view>
+          <view class="plan-info">
+            <text class="plan-name">轻断食计划</text>
+            <text class="plan-desc">经典断食计划</text>
+          </view>
+          <view class="plan-icon">
+            <image class="plan-image" src="/images/IMG_2567.PNG" mode="aspectFill"></image>
+          </view>
+        </view>
+
+        <view class="plan-card {{currentPlan === '20-4' ? 'active' : ''}}" bindtap="selectPlan" data-plan="20-4">
+          <view class="plan-badge">20-4</view>
+          <view class="plan-info">
+            <text class="plan-name">进阶计划</text>
+            <text class="plan-desc">挑战自我</text>
+          </view>
+          <view class="plan-icon">
+            <image class="plan-image" src="/images/IMG_2568.PNG" mode="aspectFill"></image>
+          </view>
+        </view>
+
+        <view class="plan-card {{currentPlan === '22-2' ? 'active' : ''}}" bindtap="selectPlan" data-plan="22-2">
+          <view class="plan-badge">22-2</view>
+          <view class="plan-info">
+            <text class="plan-name">专家计划</text>
+            <text class="plan-desc">极限挑战</text>
+          </view>
+          <view class="plan-icon">
+            <image class="plan-image" src="/images/IMG_2569.PNG" mode="aspectFill"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 计划说明 -->
+    <view class="plan-explanation">
+      <view class="explanation-card">
+        <view class="explanation-header">
+          <text class="explanation-title">什么是轻断食？</text>
+        </view>
+        <view class="explanation-content">
+          <text class="explanation-text">轻断食是一种间歇性断食方法，通过控制进食时间窗口来帮助身体进入脂肪燃烧状态。比如16:8计划意味着16小时断食，8小时进食。</text>
+        </view>
+      </view>
+
+      <view class="explanation-card">
+        <view class="explanation-header">
+          <text class="explanation-title">轻断食的好处</text>
+        </view>
+        <view class="explanation-content">
+          <view class="benefit-list">
+            <view class="benefit-item">
+              <text class="benefit-icon">🔥</text>
+              <text class="benefit-text">促进脂肪燃烧</text>
+            </view>
+            <view class="benefit-item">
+              <text class="benefit-icon">⚡</text>
+              <text class="benefit-text">提高新陈代谢</text>
+            </view>
+            <view class="benefit-item">
+              <text class="benefit-icon">🧠</text>
+              <text class="benefit-text">改善认知功能</text>
+            </view>
+            <view class="benefit-item">
+              <text class="benefit-icon">💪</text>
+              <text class="benefit-text">增强身体耐力</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 开始按钮 -->
+    <view class="action-buttons">
+      <button class="start-btn" bindtap="startFasting">
+        <text class="btn-text">开始断食</text>
+      </button>
+      <button class="pause-btn" bindtap="pauseFasting">
+        <text class="btn-text">暂停计划</text>
+      </button>
+    </view>
+
+    <!-- 底部间距 -->
+    <view class="bottom-spacing"></view>
+  </scroll-view>
+
+  <!-- 侧边计划指示器 -->
+  <view class="plan-indicators">
+    <view class="indicator {{currentPlan === '6+1' ? 'active' : ''}}" style="background: #4A90E2;">
+      <text class="indicator-text">6+1</text>
+    </view>
+    <view class="indicator {{currentPlan === '5+2' ? 'active' : ''}}" style="background: #7B68EE;">
+      <text class="indicator-text">5+2</text>
+    </view>
+    <view class="indicator {{currentPlan === '4+3' ? 'active' : ''}}" style="background: #DA70D6;">
+      <text class="indicator-text">4+3</text>
+    </view>
+  </view>
+</view>

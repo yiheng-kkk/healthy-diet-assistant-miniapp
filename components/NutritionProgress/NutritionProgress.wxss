@@ -1,0 +1,218 @@
+/* 营养进度条组件样式 */
+.nutrition-progress {
+  padding: var(--spacing-md);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-medium);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 进度条头部 */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.progress-label {
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.progress-value {
+  display: flex;
+  align-items: baseline;
+  font-weight: 600;
+}
+
+.current-value {
+  font-size: var(--font-size-lg);
+  color: var(--primary-color);
+}
+
+.unit {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+.target-value {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-left: var(--spacing-xs);
+}
+
+/* 进度条容器 */
+.progress-bar-container {
+  position: relative;
+  margin-bottom: var(--spacing-sm);
+}
+
+.progress-bar {
+  position: relative;
+  height: 12rpx;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-large);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-large);
+  transition: width 0.6s ease-in-out;
+  position: relative;
+}
+
+/* 进度条状态颜色 */
+.progress-fill.normal {
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-light) 100%);
+}
+
+.progress-fill.low {
+  background: linear-gradient(90deg, var(--warning-color) 0%, var(--accent-light) 100%);
+}
+
+.progress-fill.high {
+  background: linear-gradient(90deg, var(--error-color) 0%, #ffcdd2 100%);
+}
+
+.progress-fill.excellent {
+  background: linear-gradient(90deg, var(--success-color) 0%, #c8e6c9 100%);
+}
+
+/* 进度指示器 */
+.progress-indicator {
+  position: absolute;
+  top: -4rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background-color: var(--primary-color);
+  border: 3px solid var(--bg-card);
+  border-radius: var(--radius-round);
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-light);
+  transition: left 0.6s ease-in-out;
+}
+
+/* 进度条底部 */
+.progress-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+}
+
+.progress-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-text {
+  font-weight: 500;
+}
+
+.status-text.normal {
+  color: var(--primary-color);
+}
+
+.status-text.low {
+  color: var(--warning-color);
+}
+
+.status-text.high {
+  color: var(--error-color);
+}
+
+.status-text.excellent {
+  color: var(--success-color);
+}
+
+.progress-percentage {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* 不同类型的进度条 */
+.nutrition-progress.calories {
+  border-left: 4px solid var(--accent-color);
+}
+
+.nutrition-progress.protein {
+  border-left: 4px solid var(--primary-color);
+}
+
+.nutrition-progress.carbs {
+  border-left: 4px solid var(--secondary-color);
+}
+
+.nutrition-progress.fat {
+  border-left: 4px solid var(--warning-color);
+}
+
+.nutrition-progress.fiber {
+  border-left: 4px solid var(--success-color);
+}
+
+/* 迷你版本 */
+.nutrition-progress.mini {
+  padding: var(--spacing-sm);
+}
+
+.nutrition-progress.mini .progress-header {
+  margin-bottom: var(--spacing-xs);
+}
+
+.nutrition-progress.mini .progress-label {
+  font-size: var(--font-size-sm);
+}
+
+.nutrition-progress.mini .current-value {
+  font-size: var(--font-size-md);
+}
+
+.nutrition-progress.mini .progress-bar {
+  height: 8rpx;
+}
+
+.nutrition-progress.mini .progress-footer {
+  margin-top: var(--spacing-xs);
+}
+
+/* 圆形进度条 */
+.nutrition-progress.circular {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nutrition-progress.circular .progress-header {
+  flex-direction: column;
+  margin-bottom: var(--spacing-md);
+}
+
+.nutrition-progress.circular .progress-value {
+  margin-top: var(--spacing-xs);
+}
+
+/* 动画效果 */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

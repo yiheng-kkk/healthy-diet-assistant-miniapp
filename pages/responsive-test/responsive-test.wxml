@@ -1,0 +1,129 @@
+<!--pages/responsive-test/responsive-test.wxml-->
+<view class="responsive-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="responsive-title-large">响应式设计测试</view>
+    <view class="responsive-text-small">测试多设备适配和平台兼容性</view>
+  </view>
+
+  <!-- 设备信息卡片 -->
+  <view class="device-info-card responsive-card">
+    <view class="responsive-title-medium">设备信息</view>
+    <view class="device-info-grid responsive-grid">
+      <view class="info-item">
+        <view class="info-label">平台</view>
+        <view class="info-value">{{deviceInfo.platform || 'unknown'}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">屏幕尺寸</view>
+        <view class="info-value">{{deviceInfo.screenSize || 'unknown'}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">设备类型</view>
+        <view class="info-value">{{deviceInfo.deviceType || 'unknown'}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">方向</view>
+        <view class="info-value">{{orientation || 'portrait'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 响应式功能测试 -->
+  <view class="test-section responsive-card">
+    <view class="responsive-title-medium">响应式功能测试</view>
+    
+    <!-- 触觉反馈测试 -->
+    <view class="test-group">
+      <view class="test-title responsive-text">触觉反馈测试</view>
+      <view class="button-group responsive-flex">
+        <button class="responsive-btn btn-outline touch-target" 
+                bindtap="testHapticFeedback" 
+                data-type="light">轻触</button>
+        <button class="responsive-btn btn-outline touch-target" 
+                bindtap="testHapticFeedback" 
+                data-type="medium">中等</button>
+        <button class="responsive-btn btn-outline touch-target" 
+                bindtap="testHapticFeedback" 
+                data-type="heavy">重击</button>
+      </view>
+    </view>
+
+    <!-- 响应式组件测试 -->
+    <view class="test-group">
+      <view class="test-title responsive-text">响应式组件测试</view>
+      <view class="button-group responsive-flex">
+        <button class="responsive-btn btn-primary touch-target" 
+                bindtap="testResponsiveModal">模态框</button>
+        <button class="responsive-btn btn-primary touch-target" 
+                bindtap="testGridLayout">网格布局</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 网格布局演示 -->
+  <view class="grid-demo responsive-card">
+    <view class="responsive-title-medium">响应式网格演示</view>
+    <view class="demo-grid responsive-grid">
+      <view class="grid-item demo-item" wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="*this">
+        <view class="item-content">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兼容性测试结果 -->
+  <view class="compatibility-results responsive-card" wx:if="{{testResults}}">
+    <view class="results-header responsive-flex-between">
+      <view class="responsive-title-medium">兼容性测试结果</view>
+      <button class="responsive-btn btn-ghost" bindtap="toggleDetails">
+        {{showDetails ? '隐藏' : '显示'}}详情
+      </button>
+    </view>
+    
+    <view class="results-summary">
+      <view class="summary-item">
+        <view class="summary-label">总测试数</view>
+        <view class="summary-value">{{testResults.summary.totalTests}}</view>
+      </view>
+      <view class="summary-item success">
+        <view class="summary-label">通过</view>
+        <view class="summary-value">{{testResults.summary.passedTests}}</view>
+      </view>
+      <view class="summary-item error" wx:if="{{testResults.summary.failedTests > 0}}">
+        <view class="summary-label">失败</view>
+        <view class="summary-value">{{testResults.summary.failedTests}}</view>
+      </view>
+    </view>
+
+    <!-- 详细结果 -->
+    <view class="results-details" wx:if="{{showDetails}}">
+      <view class="detail-section" wx:for="{{testResults.summary.platformIssues}}" wx:key="api">
+        <view class="issue-api">{{item.api}}</view>
+        <view class="issue-error responsive-text-small">{{item.error}}</view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="results-actions">
+      <button class="responsive-btn btn-outline touch-target" 
+              bindtap="exportReport">导出报告</button>
+      <button class="responsive-btn btn-primary touch-target" 
+              bindtap="rerunTests"
+              loading="{{loading}}">重新测试</button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <view class="responsive-text">正在运行兼容性测试...</view>
+  </view>
+
+  <!-- 屏幕尺寸指示器 -->
+  <view class="screen-indicator">
+    <view class="indicator-item show-xs">XS</view>
+    <view class="indicator-item show-sm">SM</view>
+    <view class="indicator-item show-md">MD</view>
+    <view class="indicator-item show-lg">LG</view>
+  </view>
+</view>

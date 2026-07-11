@@ -1,0 +1,161 @@
+<!--pages/nutrition-query/nutrition-query.wxml-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-section">
+    <view class="search-box">
+      <input class="search-input" 
+             placeholder="搜索食材名称" 
+             value="{{searchKeyword}}" 
+             bindinput="onSearchInput" 
+             confirm-type="search" 
+             bindconfirm="onSearch"
+             bindblur="hideSuggestions" />
+      <view class="search-btn" bindtap="onSearch">
+        <text wx:if="{{!isSearching}}">🔍</text>
+        <text wx:else class="loading-icon">⏳</text>
+      </view>
+      <view class="clear-btn" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</view>
+    </view>
+    
+    <!-- 搜索建议 -->
+    <view class="search-suggestions" wx:if="{{showSuggestions && searchSuggestions.length > 0}}">
+      <view class="suggestion-item" 
+            wx:for="{{searchSuggestions}}" 
+            wx:key="keyword" 
+            bindtap="selectSuggestion" 
+            data-keyword="{{item.keyword}}">
+        <text class="suggestion-icon">
+          <text wx:if="{{item.type === 'ingredient'}}">🥬</text>
+          <text wx:elif="{{item.type === 'history'}}">🕐</text>
+          <text wx:elif="{{item.type === 'popular'}}">🔥</text>
+          <text wx:elif="{{item.type === 'alias'}}">🏷️</text>
+          <text wx:else>🔍</text>
+        </text>
+        <text class="suggestion-text">{{item.keyword}}</text>
+        <view class="suggestion-meta">
+          <text class="suggestion-category" wx:if="{{item.category && item.category !== 'hot' && item.category !== 'recent'}}">{{item.category}}</text>
+          <text class="suggestion-count" wx:if="{{item.count}}">{{item.count}}次</text>
+          <text class="suggestion-type" wx:if="{{item.type === 'history'}}">历史</text>
+          <text class="suggestion-type" wx:if="{{item.type === 'popular'}}">热门</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-filter" wx:if="{{searchKeyword && categories.length > 0}}">
+    <scroll-view class="category-scroll" scroll-x="true">
+      <view class="category-item {{selectedCategory === '' ? 'active' : ''}}" 
+            bindtap="selectCategory" 
+            data-category="">
+        全部
+      </view>
+      <view class="category-item {{selectedCategory === item.id ? 'active' : ''}}" 
+            wx:for="{{categories}}" 
+            wx:key="id" 
+            bindtap="selectCategory" 
+            data-category="{{item.id}}">
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 搜索历史 -->
+  <view class="search-history" wx:if="{{searchHistory.length > 0 && !searchKeyword}}">
+    <view class="section-header">
+      <view class="section-title">搜索历史</view>
+      <view class="clear-history" bindtap="clearHistory">清除</view>
+    </view>
+    <view class="history-tags">
+      <view class="history-tag" 
+            wx:for="{{searchHistory}}" 
+            wx:key="index" 
+            bindtap="selectHistory" 
+            data-keyword="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门食材 -->
+  <view class="popular-ingredients" wx:if="{{!searchKeyword && !searchResults.length}}">
+    <view class="section-title">热门食材</view>
+    <view class="ingredient-grid">
+      <view class="ingredient-item" 
+            wx:for="{{popularIngredients}}" 
+            wx:key="id" 
+            bindtap="selectIngredient" 
+            data-id="{{item.id}}"
+            data-name="{{item.name}}">
+        <view class="ingredient-icon">{{item.icon}}</view>
+        <text class="ingredient-name">{{item.name}}</text>
+        <view class="ingredient-grade" wx:if="{{item.grade}}" style="{{getGradeStyle(item.grade)}}">
+          {{item.grade}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{searchResults.length > 0}}">
+    <view class="section-title">
+      搜索结果 ({{searchResults.length}}个)
+    </view>
+    <view class="results-list">
+      <view class="result-item card" 
+            wx:for="{{searchResults}}" 
+            wx:key="id" 
+            bindtap="viewIngredientDetail" 
+            data-id="{{item.id}}">
+        <view class="card-body">
+          <view class="ingredient-header">
+            <view class="ingredient-info">
+              <view class="ingredient-name">{{item.name}}</view>
+              <view class="ingredient-category">{{item.category}}</view>
+            </view>
+            <view class="ingredient-grade" wx:if="{{item.grade}}" style="{{getGradeStyle(item.grade)}}">
+              {{item.grade}}
+            </view>
+          </view>
+          
+          <view class="nutrition-preview">
+            <text class="nutrition-item">{{item.nutrition.calories}}千卡</text>
+            <text class="nutrition-item">蛋白质{{item.nutrition.protein}}g</text>
+            <text class="nutrition-item">脂肪{{item.nutrition.fat}}g</text>
+            <text class="nutrition-item">碳水{{item.nutrition.carbohydrates}}g</text>
+          </view>
+          
+          <!-- 营养亮点 -->
+          <view class="nutrition-highlights" wx:if="{{item.highlights && item.highlights.length > 0}}">
+            <view class="highlight-tag" wx:for="{{item.highlights}}" wx:for-item="highlight" wx:key="type">
+              {{highlight.label}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <view class="load-more-btn" bindtap="loadMoreResults" wx:if="{{!isSearching}}">
+        加载更多
+      </view>
+      <view class="loading-text" wx:else>
+        加载中...
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{searchKeyword && !searchResults.length && !isLoading && !isSearching}}">
+    <view class="empty-icon">🔍</view>
+    <view class="empty-text">未找到相关食材</view>
+    <view class="empty-tip">试试其他关键词或检查拼写</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">搜索中...</text>
+  </view>
+</view>

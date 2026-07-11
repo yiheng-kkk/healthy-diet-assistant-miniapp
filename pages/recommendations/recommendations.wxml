@@ -1,0 +1,174 @@
+<!--pages/recommendations/recommendations.wxml-->
+<view class="container">
+  <!-- 日期选择器 -->
+  <view class="date-selector card">
+    <view class="card-body">
+      <view class="date-info">
+        <text class="current-date">{{currentDate}}</text>
+        <text class="date-desc">今日推荐</text>
+      </view>
+      <view class="date-actions">
+        <button class="btn btn-outline" bindtap="selectDate">选择日期</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载推荐中...</text>
+  </view>
+
+  <!-- 推荐列表 -->
+  <view class="recommendations-list" wx:elif="{{recommendations.length > 0}}">
+    <view class="recommendation-card fade-in" wx:for="{{recommendations}}" wx:key="id" style="animation-delay: {{index * 0.1}}s;">
+      <!-- 卡片头部 -->
+      <view class="card-header">
+        <view class="meal-type-badge">{{item.mealType}}</view>
+        <view class="header-right">
+          <view class="nutrition-score">
+            <text class="score-label">营养评分</text>
+            <view class="score-stars">
+              <text class="star {{index < (item.nutritionScore || 4) ? 'active' : ''}}" 
+                    wx:for="{{[1,2,3,4,5]}}" 
+                    wx:key="*this" 
+                    wx:for-index="index">⭐</text>
+            </view>
+          </view>
+          <view class="meal-time">{{item.time}}</view>
+        </view>
+      </view>
+      
+      <!-- 卡片主体 -->
+      <view class="card-content">
+        <!-- 图片区域 -->
+        <view class="dish-image-container">
+          <image 
+            class="dish-image" 
+            src="{{item.imageUrl}}" 
+            mode="aspectFill" 
+            lazy-load="true"
+            binderror="onImageError"
+            data-index="{{index}}"
+          ></image>
+          <view class="image-overlay">
+            <view class="difficulty-tag">{{item.difficulty}}</view>
+            <view class="time-tag">{{item.preparationTime}}分钟</view>
+            <view class="special-badge" wx:if="{{item.isRecommended}}">推荐</view>
+            <view class="seasonal-badge" wx:if="{{item.isSeasonal}}">时令</view>
+          </view>
+          <!-- 图片加载失败时的占位符 -->
+          <view class="image-placeholder" wx:if="{{item.imageError}}">
+            <text class="placeholder-icon">🍽️</text>
+            <text class="placeholder-text">图片加载失败</text>
+          </view>
+        </view>
+        
+        <!-- 内容区域 -->
+        <view class="dish-info">
+          <view class="dish-header">
+            <view class="dish-name">{{item.dishName}}</view>
+            <view class="dish-meta">
+              <view class="meta-item">
+                <text class="meta-icon">⏱️</text>
+                <text class="meta-text">{{item.preparationTime}}分钟</text>
+              </view>
+              <view class="meta-item">
+                <text class="meta-icon">👨‍🍳</text>
+                <text class="meta-text">{{item.difficulty}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="dish-description">{{item.description}}</view>
+          
+          <!-- 营养信息 -->
+          <view class="nutrition-summary">
+            <view class="nutrition-item">
+              <view class="nutrition-icon calories-icon">🔥</view>
+              <view class="nutrition-info">
+                <text class="nutrition-label">热量</text>
+                <text class="nutrition-value">{{item.calories}}kcal</text>
+              </view>
+            </view>
+            <view class="nutrition-item">
+              <view class="nutrition-icon protein-icon">💪</view>
+              <view class="nutrition-info">
+                <text class="nutrition-label">蛋白质</text>
+                <text class="nutrition-value">{{item.protein}}g</text>
+              </view>
+            </view>
+            <view class="nutrition-item">
+              <view class="nutrition-icon fat-icon">🥑</view>
+              <view class="nutrition-info">
+                <text class="nutrition-label">脂肪</text>
+                <text class="nutrition-value">{{item.fat}}g</text>
+              </view>
+            </view>
+            <view class="nutrition-item">
+              <view class="nutrition-icon carbs-icon">🌾</view>
+              <view class="nutrition-info">
+                <text class="nutrition-label">碳水</text>
+                <text class="nutrition-value">{{item.carbohydrates}}g</text>
+              </view>
+            </view>
+          </view>
+          
+          <!-- 健康益处预览 -->
+          <view class="health-benefits-preview" wx:if="{{item.healthBenefits && item.healthBenefits.length > 0}}">
+            <view class="benefit-preview">
+              <text class="benefit-icon">✓</text>
+              <text class="benefit-text">{{item.healthBenefits[0]}}</text>
+            </view>
+            <text class="more-benefits" wx:if="{{item.healthBenefits.length > 1}}">
+              +{{item.healthBenefits.length - 1}}个益处
+            </text>
+          </view>
+
+          <!-- 标签 -->
+          <view class="tags-container">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 互动操作栏 -->
+      <interaction-bar 
+        recommendation-id="{{item.id}}"
+        recommendation-type="dish"
+        initial-liked="{{item.liked || false}}"
+        show-comment="{{true}}"
+        show-share="{{true}}"
+        bind:like="onLike"
+        bind:comment="onComment"
+        bind:share="onShare"
+        bind:rating="onRating"
+      ></interaction-bar>
+      
+      <!-- 卡片底部操作 -->
+      <view class="card-actions">
+        <button class="btn btn-outline" bindtap="viewDetail" data-id="{{item.id}}">
+          <text class="btn-icon">👁️</text>
+          查看详情
+        </button>
+        <button class="btn btn-primary" bindtap="addToRecord" data-id="{{item.id}}">
+          <text class="btn-icon">➕</text>
+          添加记录
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:elif="{{!loading}}">
+    <view class="empty-icon">🍽️</view>
+    <view class="empty-text">暂无推荐内容</view>
+    <button 
+      class="btn btn-primary" 
+      bindtap="generateRecommendations"
+      disabled="{{generating}}"
+      loading="{{generating}}"
+    >
+      {{generating ? '生成中...' : '生成推荐'}}
+    </button>
+  </view>
+</view>

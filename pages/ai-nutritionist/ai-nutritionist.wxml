@@ -1,0 +1,154 @@
+<!--pages/ai-nutritionist/ai-nutritionist.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar" style="height: {{deviceInfo.statusBarHeight}}px;"></view>
+  
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-icon">‹</text>
+    </view>
+    <view class="nav-center">
+      <image class="avatar" src="/images/IMG_2545.jpg" mode="aspectFill"></image>
+      <text class="nav-title">小卡</text>
+      <text class="nav-subtitle">在线</text>
+    </view>
+    <view class="nav-right">
+      <text class="nav-icon">⋯</text>
+    </view>
+  </view>
+
+  <!-- 聊天内容 -->
+  <scroll-view class="chat-content" scroll-y="true" scroll-into-view="{{scrollIntoView}}" scroll-with-animation="true">
+    <!-- 欢迎消息 -->
+    <view class="message-item ai-message">
+      <image class="message-avatar" src="/images/IMG_2545.jpg" mode="aspectFill"></image>
+      <view class="message-content">
+        <view class="message-bubble ai-bubble">
+          <text class="message-text">你好吃了个什么维生素一体的</text>
+        </view>
+        <view class="message-time">14:41</view>
+      </view>
+    </view>
+
+    <!-- 营养分析卡片 -->
+    <view class="message-item ai-message">
+      <image class="message-avatar" src="/images/IMG_2545.jpg" mode="aspectFill"></image>
+      <view class="message-content">
+        <view class="nutrition-card">
+          <image class="food-image" src="/images/deniz-altindas-jVLahCBXaJs-unsplash.jpg" mode="aspectFill"></image>
+          <view class="nutrition-info">
+            <text class="food-name">一个鸡蛋</text>
+            <text class="calories">205 kcal</text>
+            <view class="nutrients">
+              <view class="nutrient-item">
+                <view class="nutrient-icon carbs"></view>
+                <text class="nutrient-value">12g</text>
+              </view>
+              <view class="nutrient-item">
+                <view class="nutrient-icon protein"></view>
+                <text class="nutrient-value">17g</text>
+              </view>
+              <view class="nutrient-item">
+                <view class="nutrient-icon fat"></view>
+                <text class="nutrient-value">15g</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="message-time">14:41</view>
+      </view>
+    </view>
+
+    <!-- AI建议消息 -->
+    <view class="message-item ai-message">
+      <image class="message-avatar" src="/images/IMG_2545.jpg" mode="aspectFill"></image>
+      <view class="message-content">
+        <view class="message-bubble ai-bubble">
+          <text class="message-text">亲爱的，你这餐搭配还不错哦！但是缺少一些维生素，建议你在午餐时加点绿叶蔬菜，比如菠菜或者生菜。另外，记得多喝水哦～</text>
+        </view>
+        <view class="message-time">14:42</view>
+      </view>
+    </view>
+
+    <!-- 表情包消息 -->
+    <view class="message-item ai-message">
+      <image class="message-avatar" src="/images/IMG_2545.jpg" mode="aspectFill"></image>
+      <view class="message-content">
+        <view class="sticker-message">
+          <image class="sticker" src="/images/IMG_2544.jpg" mode="aspectFill"></image>
+        </view>
+        <view class="message-time">14:42</view>
+      </view>
+    </view>
+
+    <!-- 用户消息 -->
+    <view class="message-item user-message">
+      <view class="message-content">
+        <view class="message-bubble user-bubble">
+          <text class="message-text">今天消耗100卡</text>
+        </view>
+        <view class="message-time">14:43</view>
+      </view>
+      <image class="message-avatar" src="/images/IMG_2544.jpg" mode="aspectFill"></image>
+    </view>
+
+    <!-- 体重记录卡片 -->
+    <view class="message-item user-message">
+      <view class="message-content">
+        <view class="weight-card">
+          <text class="weight-title">下午体重</text>
+          <text class="weight-value">50.0 kg</text>
+        </view>
+        <view class="message-time">14:43</view>
+      </view>
+      <image class="message-avatar" src="/images/IMG_2544.jpg" mode="aspectFill"></image>
+    </view>
+
+    <!-- 底部占位 -->
+    <view id="bottom" class="bottom-placeholder"></view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar">
+    <!-- 快捷操作按钮 -->
+    <view class="quick-actions">
+      <view class="quick-action" bindtap="recordWeight">
+        <view class="action-icon weight"></view>
+        <text class="action-text">体重记录</text>
+      </view>
+      <view class="quick-action" bindtap="recordExercise">
+        <view class="action-icon exercise"></view>
+        <text class="action-text">运动记录</text>
+      </view>
+      <view class="quick-action" bindtap="recordMeal">
+        <view class="action-icon meal"></view>
+        <text class="action-text">饮食记录</text>
+      </view>
+      <view class="quick-action" bindtap="askQuestion">
+        <view class="action-icon question"></view>
+        <text class="action-text">科普</text>
+      </view>
+    </view>
+
+    <!-- 输入框 -->
+    <view class="input-container">
+      <view class="input-wrapper">
+        <input class="message-input" 
+               placeholder="对话营养师吧，可发送文字" 
+               value="{{inputText}}" 
+               bindinput="onInputChange"
+               bindconfirm="sendMessage"
+               confirm-type="send"/>
+        <view class="input-actions">
+          <view class="action-btn" bindtap="openCamera">
+            <text class="action-icon">📷</text>
+          </view>
+          <view class="action-btn" bindtap="openSettings">
+            <text class="action-icon">⚙️</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

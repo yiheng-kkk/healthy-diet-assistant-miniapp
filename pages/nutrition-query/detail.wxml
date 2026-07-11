@@ -1,0 +1,766 @@
+<!--pages/nutrition-query/detail.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 食材详情 -->
+  <view class="ingredient-detail" wx:if="{{ingredient && !isLoading}}">
+    
+    <!-- 食材头部信息 -->
+    <view class="ingredient-header card">
+      <view class="ingredient-image">
+        <image src="{{ingredient.imageUrl || '/images/anh-nguyen-kcA-c3f_3FE-unsplash.jpg'}}" 
+               mode="aspectFill" 
+               class="ingredient-img" />
+        <view class="ingredient-grade" style="background-color: {{getGradeColor(ingredient.grade)}}">
+          {{ingredient.grade}}
+        </view>
+      </view>
+      
+      <view class="ingredient-info">
+        <view class="ingredient-name">{{ingredient.name}}</view>
+        <view class="ingredient-name-en" wx:if="{{ingredient.nameEn}}">{{ingredient.nameEn}}</view>
+        <view class="ingredient-category">{{ingredient.category}}</view>
+        <view class="ingredient-description" wx:if="{{ingredient.description}}">
+          {{ingredient.description}}
+        </view>
+        
+        <!-- 营养亮点 -->
+        <view class="nutrition-highlights" wx:if="{{ingredient.highlights && ingredient.highlights.length > 0}}">
+          <view class="highlight-tag" 
+                wx:for="{{ingredient.highlights}}" 
+                wx:key="type">
+            {{item.label}}
+          </view>
+        </view>
+        
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="action-btn primary" bindtap="addToDietRecord">
+            <text class="btn-icon">➕</text>
+            <text class="btn-text">添加记录</text>
+          </button>
+          <button class="action-btn secondary" bindtap="toggleFavorite">
+            <text class="btn-icon">❤️</text>
+            <text class="btn-text">收藏</text>
+          </button>
+          <button class="action-btn secondary" open-type="share">
+            <text class="btn-icon">📤</text>
+            <text class="btn-text">分享</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 份量选择 -->
+    <view class="portion-selector card">
+      <view class="section-title">选择份量</view>
+      <view class="portion-options">
+        <view class="portion-item {{selectedPortion === index ? 'active' : ''}}" 
+              wx:for="{{ingredient.portions}}" 
+              wx:key="name"
+              bindtap="selectPortion" 
+              data-index="{{index}}">
+          <view class="portion-name">{{item.name}}</view>
+          <view class="portion-weight">{{item.weight}}g</view>
+        </view>
+        <view class="portion-item custom {{showCustomInput ? 'active' : ''}}" 
+              bindtap="showCustomWeightInput">
+          <view class="portion-name">自定义</view>
+          <input class="custom-weight-input" 
+                 wx:if="{{showCustomInput}}"
+                 type="number" 
+                 value="{{customWeight}}" 
+                 bindinput="onCustomWeightInput"
+                 placeholder="重量(g)" />
+          <view class="portion-weight" wx:else>{{customWeight}}g</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标签页导航 -->
+    <view class="tab-navigation">
+      <view class="tab-item {{activeTab === 'nutrition' ? 'active' : ''}}" 
+            bindtap="switchTab" 
+            data-tab="nutrition">
+        营养成分
+      </view>
+      <view class="tab-item {{activeTab === 'benefits' ? 'active' : ''}}" 
+            bindtap="switchTab" 
+            data-tab="benefits">
+        健康益处
+      </view>
+      <view class="tab-item {{activeTab === 'usage' ? 'active' : ''}}" 
+            bindtap="switchTab" 
+            data-tab="usage">
+        食用建议
+      </view>
+    </view>
+
+    <!-- 营养成分标签页 -->
+    <view class="tab-content" wx:if="{{activeTab === 'nutrition'}}">
+      
+      <!-- 基础营养信息 -->
+      <view class="nutrition-overview card">
+        <view class="section-title">
+          基础营养信息 ({{getCurrentWeight()}}g)
+          <view class="chart-controls">
+            <button class="chart-btn" bindtap="showNutritionChart">📊</button>
+            <button class="chart-btn" bindtap="showChartOptions">⚙️</button>
+          </view>
+        </view>
+        
+        <view class="nutrition-grid">
+          <view class="nutrition-item calories">
+            <view class="nutrition-value">{{formatNutritionValue(getCurrentNutrition().calories, 'kcal')}}</view>
+            <view class="nutrition-label">千卡</view>
+            <view class="nutrition-unit">热量</view>
+            <view class="calorie-indicator">
+              <view class="calorie-bar" style="width: {{Math.min(getCurrentNutrition().calories / 10, 100)}}%"></view>
+            </view>
+          </view>
+          
+          <view class="nutrition-item">
+            <view class="nutrition-value">{{formatNutritionValue(getCurrentNutrition().protein, 'g')}}</view>
+            <view class="nutrition-label">g</view>
+            <view class="nutrition-unit">蛋白质</view>
+            <view class="nutrition-percent">{{getNutrientDVPercent('protein', getCurrentNutrition().protein)}}% DV</view>
+            <view class="nutrient-bar">
+              <view class="nutrient-fill protein" style="width: {{Math.min(getNutrientDVPercent('protein', getCurrentNutrition().protein), 100)}}%"></view>
+            </view>
+          </view>
+          
+          <view class="nutrition-item">
+            <view class="nutrition-value">{{formatNutritionValue(getCurrentNutrition().fat, 'g')}}</view>
+            <view class="nutrition-label">g</view>
+            <view class="nutrition-unit">脂肪</view>
+            <view class="nutrition-percent">{{getNutrientDVPercent('fat', getCurrentNutrition().fat)}}% DV</view>
+            <view class="nutrient-bar">
+              <view class="nutrient-fill fat" style="width: {{Math.min(getNutrientDVPercent('fat', getCurrentNutrition().fat), 100)}}%"></view>
+            </view>
+          </view>
+          
+          <view class="nutrition-item">
+            <view class="nutrition-value">{{formatNutritionValue(getCurrentNutrition().carbohydrates, 'g')}}</view>
+            <view class="nutrition-label">g</view>
+            <view class="nutrition-unit">碳水化合物</view>
+            <view class="nutrition-percent">{{getNutrientDVPercent('carbohydrates', getCurrentNutrition().carbohydrates)}}% DV</view>
+            <view class="nutrient-bar">
+              <view class="nutrient-fill carbs" style="width: {{Math.min(getNutrientDVPercent('carbohydrates', getCurrentNutrition().carbohydrates), 100)}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 营养进度条 -->
+      <view class="nutrition-progress card">
+        <view class="section-title">
+          营养素每日推荐摄入量
+          <view class="progress-legend">
+            <view class="legend-item">
+              <view class="legend-dot excellent"></view>
+              <text class="legend-text">优秀(>50%)</text>
+            </view>
+            <view class="legend-item">
+              <view class="legend-dot high"></view>
+              <text class="legend-text">良好(>20%)</text>
+            </view>
+            <view class="legend-item">
+              <view class="legend-dot normal"></view>
+              <text class="legend-text">一般(<20%)</text>
+            </view>
+          </view>
+        </view>
+        <view class="progress-list">
+          <view class="progress-item" wx:for="{{nutritionProgressBars}}" wx:key="name">
+            <view class="progress-header">
+              <view class="progress-name">
+                <text class="nutrient-icon">{{item.icon || '🔸'}}</text>
+                <text class="nutrient-name-text">{{item.name}}</text>
+              </view>
+              <view class="progress-value">{{item.value}} {{item.unit}}</view>
+              <view class="progress-percent {{item.isExcellent ? 'excellent' : item.isHigh ? 'high' : 'normal'}}">
+                {{item.percentage}}%
+              </view>
+            </view>
+            <view class="progress-bar">
+              <view class="progress-fill {{item.isExcellent ? 'excellent' : item.isHigh ? 'high' : 'normal'}}" 
+                    style="width: {{Math.min(item.percentage, 100)}}%; background-color: {{item.color}}">
+                <view class="progress-shine" wx:if="{{item.percentage > 10}}"></view>
+              </view>
+              <view class="progress-markers">
+                <view class="marker" style="left: 20%"></view>
+                <view class="marker" style="left: 50%"></view>
+                <view class="marker" style="left: 100%"></view>
+              </view>
+            </view>
+            <view class="progress-footer">
+              <view class="progress-label">
+                <text wx:if="{{item.isExcellent}}">✨ 优秀</text>
+                <text wx:elif="{{item.isHigh}}">👍 良好</text>
+                <text wx:else>📊 一般</text>
+              </view>
+              <view class="dv-info" wx:if="{{item.dailyValue}}">
+                <text class="dv-text">DV: {{item.dailyValue}}{{item.unit}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 营养平衡分析 -->
+      <view class="nutrition-balance card" wx:if="{{nutritionBalance}}">
+        <view class="section-title">
+          营养平衡分析
+          <view class="balance-info-btn" bindtap="showBalanceInfo">ℹ️</view>
+        </view>
+        <view class="balance-overview">
+          <view class="balance-score">
+            <view class="score-circle">
+              <view class="score-progress" style="background: conic-gradient(#1677FF 0deg {{nutritionBalance.overall * 3.6}}deg, #f0f0f0 {{nutritionBalance.overall * 3.6}}deg 360deg)">
+                <view class="score-inner">
+                  <view class="score-value">{{nutritionBalance.overall}}</view>
+                  <view class="score-grade">{{nutritionBalance.grade}}</view>
+                </view>
+              </view>
+            </view>
+            <view class="score-label">综合评分</view>
+            <view class="score-description">
+              <text wx:if="{{nutritionBalance.overall >= 90}}">营养价值极高</text>
+              <text wx:elif="{{nutritionBalance.overall >= 80}}">营养价值很高</text>
+              <text wx:elif="{{nutritionBalance.overall >= 70}}">营养价值较高</text>
+              <text wx:elif="{{nutritionBalance.overall >= 60}}">营养价值中等</text>
+              <text wx:else>营养价值一般</text>
+            </view>
+          </view>
+          <view class="balance-breakdown">
+            <view class="breakdown-item">
+              <view class="breakdown-header">
+                <text class="breakdown-icon">🥩</text>
+                <text class="breakdown-name">宏量营养素</text>
+              </view>
+              <view class="breakdown-score-bar">
+                <view class="score-bar">
+                  <view class="score-fill" style="width: {{nutritionBalance.breakdown.macronutrients}}%; background: #FF6B6B"></view>
+                </view>
+                <text class="breakdown-score">{{Math.round(nutritionBalance.breakdown.macronutrients)}}</text>
+              </view>
+            </view>
+            <view class="breakdown-item">
+              <view class="breakdown-header">
+                <text class="breakdown-icon">🍊</text>
+                <text class="breakdown-name">维生素</text>
+              </view>
+              <view class="breakdown-score-bar">
+                <view class="score-bar">
+                  <view class="score-fill" style="width: {{nutritionBalance.breakdown.vitamins}}%; background: #FFA726"></view>
+                </view>
+                <text class="breakdown-score">{{Math.round(nutritionBalance.breakdown.vitamins)}}</text>
+              </view>
+            </view>
+            <view class="breakdown-item">
+              <view class="breakdown-header">
+                <text class="breakdown-icon">⚡</text>
+                <text class="breakdown-name">矿物质</text>
+              </view>
+              <view class="breakdown-score-bar">
+                <view class="score-bar">
+                  <view class="score-fill" style="width: {{nutritionBalance.breakdown.minerals}}%; background: #42A5F5"></view>
+                </view>
+                <text class="breakdown-score">{{Math.round(nutritionBalance.breakdown.minerals)}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="balance-recommendations">
+          <view class="recommendation-title">
+            <text class="title-icon">💡</text>
+            <text class="title-text">营养建议</text>
+          </view>
+          <view class="recommendations-list">
+            <view class="recommendation-item" wx:for="{{nutritionBalance.recommendations}}" wx:key="index">
+              <view class="recommendation-bullet">{{index + 1}}</view>
+              <view class="recommendation-content">
+                <text class="recommendation-text">{{item}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 详细营养成分 -->
+      <view class="detailed-nutrition card">
+        <view class="section-title">详细营养成分</view>
+        
+        <!-- 维生素 -->
+        <view class="nutrition-category">
+          <view class="category-title">维生素</view>
+          <view class="nutrition-list">
+            <view class="nutrition-row" wx:if="{{getCurrentNutrition().vitaminA > 0}}">
+              <view class="nutrient-name">维生素A</view>
+              <view class="nutrient-value">{{formatNutritionValue(getCurrentNutrition().vitaminA, 'μg')}} μg</view>
+              <view class="nutrient-percent">{{getNutrientDVPercent('vitaminA', getCurrentNutrition().vitaminA)}}%</view>
+            </view>
+            <view class="nutrition-row" wx:if="{{getCurrentNutrition().vitaminC > 0}}">
+              <view class="nutrient-name">维生素C</view>
+              <view class="nutrient-value">{{formatNutritionValue(getCurrentNutrition().vitaminC, 'mg')}} mg</view>
+              <view class="nutrient-percent">{{getNutrientDVPercent('vitaminC', getCurrentNutrition().vitaminC)}}%</view>
+            </view>
+            <view class="nutrition-row" wx:if="{{getCurrentNutrition().vitaminD > 0}}">
+              <view class="nutrient-name">维生素D</view>
+              <view class="nutrient-value">{{formatNutritionValue(getCurrentNutrition().vitaminD, 'μg')}} μg</view>
+              <view class="nutrient-percent">{{getNutrientDVPercent('vitaminD', getCurrentNutrition().vitaminD)}}%</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 矿物质 -->
+        <view class="nutrition-category">
+          <view class="category-title">矿物质</view>
+          <view class="nutrition-list">
+            <view class="nutrition-row" wx:if="{{getCurrentNutrition().calcium > 0}}">
+              <view class="nutrient-name">钙</view>
+              <view class="nutrient-value">{{formatNutritionValue(getCurrentNutrition().calcium, 'mg')}} mg</view>
+              <view class="nutrient-percent">{{getNutrientDVPercent('calcium', getCurrentNutrition().calcium)}}%</view>
+            </view>
+            <view class="nutrition-row" wx:if="{{getCurrentNutrition().iron > 0}}">
+              <view class="nutrient-name">铁</view>
+              <view class="nutrient-value">{{formatNutritionValue(getCurrentNutrition().iron, 'mg')}} mg</view>
+              <view class="nutrient-percent">{{getNutrientDVPercent('iron', getCurrentNutrition().iron)}}%</view>
+            </view>
+            <view class="nutrition-row" wx:if="{{getCurrentNutrition().potassium > 0}}">
+              <view class="nutrient-name">钾</view>
+              <view class="nutrient-value">{{formatNutritionValue(getCurrentNutrition().potassium, 'mg')}} mg</view>
+              <view class="nutrient-percent">{{getNutrientDVPercent('potassium', getCurrentNutrition().potassium)}}%</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康益处标签页 -->
+    <view class="tab-content" wx:if="{{activeTab === 'benefits'}}">
+      
+      <!-- 营养等级说明 -->
+      <view class="grade-explanation card">
+        <view class="grade-header">
+          <view class="grade-badge-container">
+            <view class="grade-badge" style="background-color: {{getGradeColor(ingredient.grade)}}">
+              {{ingredient.grade}}
+            </view>
+            <view class="grade-stars">
+              <text class="star {{ingredient.grade >= 'A' ? 'active' : ''}}">⭐</text>
+              <text class="star {{ingredient.grade >= 'B' ? 'active' : ''}}">⭐</text>
+              <text class="star {{ingredient.grade >= 'C' ? 'active' : ''}}">⭐</text>
+              <text class="star {{ingredient.grade >= 'D' ? 'active' : ''}}">⭐</text>
+              <text class="star {{ingredient.grade >= 'A' ? 'active' : ''}}">⭐</text>
+            </view>
+          </view>
+          <view class="grade-info">
+            <view class="grade-title">营养等级：{{ingredient.grade}}</view>
+            <view class="grade-description">{{getGradeDescription(ingredient.grade)}}</view>
+            <view class="grade-details">
+              <view class="detail-item">
+                <text class="detail-label">热量密度</text>
+                <text class="detail-value">{{ingredient.nutrition.calories}}千卡/100g</text>
+              </view>
+              <view class="detail-item">
+                <text class="detail-label">营养密度</text>
+                <text class="detail-value">{{ingredient.nutritionDensity || '中等'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 健康益处 -->
+      <view class="health-benefits card">
+        <view class="section-title">
+          <text class="title-icon">🌟</text>
+          <text class="title-text">健康益处</text>
+        </view>
+        <view class="benefits-list" wx:if="{{ingredient.healthBenefits && ingredient.healthBenefits.length > 0}}">
+          <view class="benefit-item" wx:for="{{ingredient.healthBenefits}}" wx:key="index">
+            <view class="benefit-icon-container">
+              <view class="benefit-icon">✓</view>
+              <view class="benefit-number">{{index + 1}}</view>
+            </view>
+            <view class="benefit-content">
+              <view class="benefit-text">{{item.text || item}}</view>
+              <view class="benefit-detail" wx:if="{{item.detail}}">{{item.detail}}</view>
+              <view class="benefit-source" wx:if="{{item.source}}">
+                <text class="source-label">来源：</text>
+                <text class="source-text">{{item.source}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="empty-state" wx:else>
+          <view class="empty-icon">🌱</view>
+          <text class="empty-text">暂无健康益处信息</text>
+          <text class="empty-subtitle">我们正在收集更多营养信息</text>
+          <button class="suggest-btn" bindtap="suggestBenefits">建议补充</button>
+        </view>
+      </view>
+
+      <!-- 功效分类 -->
+      <view class="health-categories card" wx:if="{{ingredient.healthCategories && ingredient.healthCategories.length > 0}}">
+        <view class="section-title">
+          <text class="title-icon">🎯</text>
+          <text class="title-text">主要功效</text>
+        </view>
+        <view class="categories-grid">
+          <view class="category-item" wx:for="{{ingredient.healthCategories}}" wx:key="type">
+            <view class="category-icon-bg">
+              <text class="category-icon">{{item.icon}}</text>
+            </view>
+            <view class="category-content">
+              <view class="category-name">{{item.name}}</view>
+              <view class="category-description">{{item.description}}</view>
+              <view class="category-evidence" wx:if="{{item.evidence}}">
+                <text class="evidence-level">证据等级：{{item.evidence}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 适宜人群 -->
+      <view class="suitable-groups card" wx:if="{{ingredient.suitableFor && ingredient.suitableFor.length > 0}}">
+        <view class="section-title">
+          <text class="title-icon">👥</text>
+          <text class="title-text">适宜人群</text>
+        </view>
+        <view class="groups-grid">
+          <view class="group-item" wx:for="{{ingredient.suitableFor}}" wx:key="index">
+            <view class="group-icon-bg">
+              <text class="group-icon">{{item.icon || '👤'}}</text>
+            </view>
+            <view class="group-content">
+              <text class="group-text">{{item.name || item}}</text>
+              <text class="group-reason" wx:if="{{item.reason}}">{{item.reason}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 营养亮点 -->
+      <view class="nutrition-highlights-detailed card" wx:if="{{ingredient.highlights && ingredient.highlights.length > 0}}">
+        <view class="section-title">
+          <text class="title-icon">✨</text>
+          <text class="title-text">营养亮点</text>
+        </view>
+        <view class="highlights-grid">
+          <view class="highlight-item" wx:for="{{ingredient.highlights}}" wx:key="type">
+            <view class="highlight-icon-bg" style="background-color: {{item.color}}">
+              <text class="highlight-icon">{{item.icon}}</text>
+            </view>
+            <view class="highlight-content">
+              <view class="highlight-label">{{item.label}}</view>
+              <view class="highlight-value">{{item.value}}{{item.unit}}</view>
+              <view class="highlight-description">{{item.description}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 注意事项 -->
+      <view class="health-warnings card" wx:if="{{ingredient.contraindications && ingredient.contraindications.length > 0}}">
+        <view class="section-title warning">
+          <text class="title-icon">⚠️</text>
+          <text class="title-text">注意事项</text>
+        </view>
+        <view class="warnings-list">
+          <view class="warning-item" wx:for="{{ingredient.contraindications}}" wx:key="index">
+            <view class="warning-icon">⚠️</view>
+            <view class="warning-content">
+              <view class="warning-text">{{item.text || item}}</view>
+              <view class="warning-detail" wx:if="{{item.detail}}">{{item.detail}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 食用建议标签页 -->
+    <view class="tab-content" wx:if="{{activeTab === 'usage'}}">
+      <view class="usage-advice card">
+        <view class="section-title">食用建议</view>
+        
+        <!-- 推荐摄入量 -->
+        <view class="advice-section">
+          <view class="advice-title">
+            <text class="advice-icon">📏</text>
+            推荐摄入量
+          </view>
+          <view class="intake-recommendations">
+            <view class="intake-item">
+              <view class="intake-label">成人每日</view>
+              <view class="intake-value">{{ingredient.recommendedDailyIntake || '100-200g'}}</view>
+            </view>
+            <view class="intake-item">
+              <view class="intake-label">单次食用</view>
+              <view class="intake-value">{{ingredient.servingSize || '50-100g'}}</view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 制备方法 -->
+        <view class="advice-section" wx:if="{{ingredient.preparationMethods && ingredient.preparationMethods.length > 0}}">
+          <view class="advice-title">
+            <text class="advice-icon">👨‍🍳</text>
+            制备方法
+          </view>
+          <view class="preparation-methods">
+            <view class="method-item" wx:for="{{ingredient.preparationMethods}}" wx:key="index">
+              <view class="method-icon">{{item.icon || '🔸'}}</view>
+              <view class="method-content">
+                <view class="method-name">{{item.name || item}}</view>
+                <view class="method-description" wx:if="{{item.description}}">{{item.description}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 最佳搭配 -->
+        <view class="advice-section" wx:if="{{ingredient.bestPairings && ingredient.bestPairings.length > 0}}">
+          <view class="advice-title">
+            <text class="advice-icon">🤝</text>
+            最佳搭配
+          </view>
+          <view class="pairings-list">
+            <view class="pairing-item" wx:for="{{ingredient.bestPairings}}" wx:key="index">
+              <view class="pairing-name">{{item.name}}</view>
+              <view class="pairing-reason" wx:if="{{item.reason}}">{{item.reason}}</view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 储存说明 -->
+        <view class="advice-section" wx:if="{{ingredient.storageInstructions}}">
+          <view class="advice-title">
+            <text class="advice-icon">📦</text>
+            储存说明
+          </view>
+          <view class="storage-instructions">
+            <view class="storage-content">{{ingredient.storageInstructions}}</view>
+            <view class="storage-tips" wx:if="{{ingredient.storageTips && ingredient.storageTips.length > 0}}">
+              <view class="tip-item" wx:for="{{ingredient.storageTips}}" wx:key="index">
+                <text class="tip-icon">💡</text>
+                <text class="tip-text">{{item}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 季节性 -->
+        <view class="advice-section" wx:if="{{ingredient.seasonality && ingredient.seasonality.length > 0}}">
+          <view class="advice-title">
+            <text class="advice-icon">🗓️</text>
+            最佳季节
+          </view>
+          <view class="seasonality">
+            <view class="season-item" wx:for="{{ingredient.seasonality}}" wx:key="index">
+              <view class="season-month">{{item}}月</view>
+              <view class="season-indicator active"></view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 注意事项 -->
+        <view class="advice-section">
+          <view class="advice-title">
+            <text class="advice-icon">⚠️</text>
+            注意事项
+          </view>
+          
+          <!-- 过敏原信息 -->
+          <view class="allergens" wx:if="{{ingredient.allergens && ingredient.allergens.length > 0}}">
+            <view class="allergen-item" wx:for="{{ingredient.allergens}}" wx:key="index">
+              <view class="allergen-icon">🚫</view>
+              <view class="allergen-content">
+                <view class="allergen-name">{{item.name || item}}</view>
+                <view class="allergen-description" wx:if="{{item.description}}">{{item.description}}</view>
+              </view>
+            </view>
+          </view>
+          
+          <!-- 禁忌人群 -->
+          <view class="contraindications" wx:if="{{ingredient.contraindications && ingredient.contraindications.length > 0}}">
+            <view class="contraindication-item" wx:for="{{ingredient.contraindications}}" wx:key="index">
+              <view class="contraindication-icon">⛔</view>
+              <view class="contraindication-text">{{item}}</view>
+            </view>
+          </view>
+          
+          <!-- 一般注意事项 -->
+          <view class="general-precautions" wx:if="{{ingredient.precautions && ingredient.precautions.length > 0}}">
+            <view class="precaution-item" wx:for="{{ingredient.precautions}}" wx:key="index">
+              <view class="precaution-icon">ℹ️</view>
+              <view class="precaution-text">{{item}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相关食材 -->
+    <view class="related-ingredients card" wx:if="{{relatedIngredients.length > 0}}">
+      <view class="section-title">相关食材</view>
+      <scroll-view class="related-scroll" scroll-x="true">
+        <view class="related-item" 
+              wx:for="{{relatedIngredients}}" 
+              wx:key="id"
+              bindtap="viewRelatedIngredient" 
+              data-id="{{item.id}}">
+          <image src="{{item.imageUrl || '/images/anh-nguyen-kcA-c3f_3FE-unsplash.jpg'}}" 
+                 class="related-image" 
+                 mode="aspectFill" />
+          <view class="related-name">{{item.name}}</view>
+          <view class="related-grade" style="background-color: {{getGradeColor(item.grade)}}">
+            {{item.grade}}
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 营养图表弹窗 -->
+  <view class="chart-modal" wx:if="{{showNutritionChart}}" bindtap="hideNutritionChart">
+    <view class="chart-content" catchtap="">
+      <view class="chart-header">
+        <view class="chart-title">营养成分图表</view>
+        <button class="close-btn" bindtap="hideNutritionChart">✕</button>
+      </view>
+      
+      <!-- 图表类型选择 -->
+      <view class="chart-type-selector">
+        <view class="chart-type-item {{chartType === 'pie' ? 'active' : ''}}" 
+              bindtap="switchChartType" 
+              data-type="pie">饼图</view>
+        <view class="chart-type-item {{chartType === 'radar' ? 'active' : ''}}" 
+              bindtap="switchChartType" 
+              data-type="radar">雷达图</view>
+        <view class="chart-type-item {{chartType === 'bar' ? 'active' : ''}}" 
+              bindtap="switchChartType" 
+              data-type="bar">柱状图</view>
+      </view>
+      
+      <!-- 图表显示区域 -->
+      <view class="chart-display">
+        <view class="chart-container" wx:if="{{chartType === 'pie'}}">
+          <view class="chart-title">宏量营养素分布</view>
+          <view class="pie-chart-wrapper">
+            <view class="pie-chart-visual">
+              <!-- 饼图可视化 -->
+              <view class="pie-slice protein" 
+                    style="--percentage: {{getCurrentNutrition().protein / (getCurrentNutrition().protein + getCurrentNutrition().fat + getCurrentNutrition().carbohydrates) * 100}}%">
+                <view class="slice-label">蛋白质</view>
+                <view class="slice-value">{{getCurrentNutrition().protein}}g</view>
+              </view>
+              <view class="pie-slice fat" 
+                    style="--percentage: {{getCurrentNutrition().fat / (getCurrentNutrition().protein + getCurrentNutrition().fat + getCurrentNutrition().carbohydrates) * 100}}%">
+                <view class="slice-label">脂肪</view>
+                <view class="slice-value">{{getCurrentNutrition().fat}}g</view>
+              </view>
+              <view class="pie-slice carbs" 
+                    style="--percentage: {{getCurrentNutrition().carbohydrates / (getCurrentNutrition().protein + getCurrentNutrition().fat + getCurrentNutrition().carbohydrates) * 100}}%">
+                <view class="slice-label">碳水</view>
+                <view class="slice-value">{{getCurrentNutrition().carbohydrates}}g</view>
+              </view>
+            </view>
+            <view class="pie-legend">
+              <view class="legend-item">
+                <view class="legend-color protein"></view>
+                <text class="legend-text">蛋白质 {{getCurrentNutrition().protein}}g</text>
+              </view>
+              <view class="legend-item">
+                <view class="legend-color fat"></view>
+                <text class="legend-text">脂肪 {{getCurrentNutrition().fat}}g</text>
+              </view>
+              <view class="legend-item">
+                <view class="legend-color carbs"></view>
+                <text class="legend-text">碳水化合物 {{getCurrentNutrition().carbohydrates}}g</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <view class="chart-container" wx:elif="{{chartType === 'radar'}}">
+          <view class="chart-title">营养密度雷达图</view>
+          <view class="radar-chart-wrapper">
+            <view class="radar-chart-visual">
+              <view class="radar-grid">
+                <view class="radar-axis" wx:for="{{6}}" wx:key="*this" style="transform: rotate({{item * 60}}deg)"></view>
+                <view class="radar-ring" wx:for="{{5}}" wx:key="*this" style="--ring-size: {{(item + 1) * 20}}%"></view>
+              </view>
+              <view class="radar-data">
+                <!-- 雷达图数据点 -->
+                <view class="radar-point protein" style="--angle: 0deg; --distance: {{Math.min(getCurrentNutrition().protein / 20 * 100, 100)}}%"></view>
+                <view class="radar-point vitamin-a" style="--angle: 60deg; --distance: {{Math.min((getCurrentNutrition().vitaminA || 0) / 500 * 100, 100)}}%"></view>
+                <view class="radar-point vitamin-c" style="--angle: 120deg; --distance: {{Math.min((getCurrentNutrition().vitaminC || 0) / 50 * 100, 100)}}%"></view>
+                <view class="radar-point calcium" style="--angle: 180deg; --distance: {{Math.min((getCurrentNutrition().calcium || 0) / 200 * 100, 100)}}%"></view>
+                <view class="radar-point iron" style="--angle: 240deg; --distance: {{Math.min((getCurrentNutrition().iron || 0) / 5 * 100, 100)}}%"></view>
+                <view class="radar-point fiber" style="--angle: 300deg; --distance: {{Math.min((getCurrentNutrition().fiber || 0) / 10 * 100, 100)}}%"></view>
+              </view>
+            </view>
+            <view class="radar-labels">
+              <view class="radar-label" style="--angle: 0deg">蛋白质</view>
+              <view class="radar-label" style="--angle: 60deg">维生素A</view>
+              <view class="radar-label" style="--angle: 120deg">维生素C</view>
+              <view class="radar-label" style="--angle: 180deg">钙</view>
+              <view class="radar-label" style="--angle: 240deg">铁</view>
+              <view class="radar-label" style="--angle: 300deg">纤维</view>
+            </view>
+          </view>
+        </view>
+        
+        <view class="chart-container" wx:elif="{{chartType === 'bar'}}">
+          <view class="chart-title">维生素矿物质含量</view>
+          <view class="bar-chart-wrapper">
+            <view class="bar-chart-visual">
+              <view class="bar-item" wx:for="{{getTopNutrients()}}" wx:key="name">
+                <view class="bar-label">{{item.name}}</view>
+                <view class="bar-container">
+                  <view class="bar-fill" style="width: {{item.percentage}}%; background-color: {{item.color}}"></view>
+                  <view class="bar-value">{{item.value}}{{item.unit}}</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图表选项弹窗 -->
+  <view class="chart-options-modal" wx:if="{{showChartOptions}}" bindtap="hideChartOptions">
+    <view class="options-content" catchtap="">
+      <view class="options-header">
+        <view class="options-title">图表设置</view>
+        <button class="close-btn" bindtap="hideChartOptions">✕</button>
+      </view>
+      
+      <view class="options-list">
+        <view class="option-item" bindtap="switchChartType" data-type="pie">
+          <view class="option-icon">🥧</view>
+          <view class="option-name">饼图</view>
+          <view class="option-description">宏量营养素分布</view>
+        </view>
+        <view class="option-item" bindtap="switchChartType" data-type="radar">
+          <view class="option-icon">🕸️</view>
+          <view class="option-name">雷达图</view>
+          <view class="option-description">营养密度分析</view>
+        </view>
+        <view class="option-item" bindtap="switchChartType" data-type="bar">
+          <view class="option-icon">📊</view>
+          <view class="option-name">柱状图</view>
+          <view class="option-description">维生素矿物质含量</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

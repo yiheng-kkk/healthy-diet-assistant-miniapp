@@ -1,0 +1,113 @@
+<!--components/InteractionBar.wxml-->
+<view class="interaction-bar">
+  <!-- 点赞按钮 -->
+  <view class="interaction-item" bindtap="toggleLike">
+    <view class="interaction-icon {{liked ? 'liked' : ''}}">
+      <text class="icon">{{liked ? '❤️' : '🤍'}}</text>
+    </view>
+    <text class="interaction-text">{{formatNumber(feedbackStats.likes)}}</text>
+  </view>
+
+  <!-- 评论按钮 -->
+  <view class="interaction-item" bindtap="showCommentModal" wx:if="{{showComment}}">
+    <view class="interaction-icon">
+      <text class="icon">💬</text>
+    </view>
+    <text class="interaction-text">{{formatNumber(feedbackStats.comments)}}</text>
+  </view>
+
+  <!-- 分享按钮 -->
+  <button class="interaction-item share-btn" open-type="share" bindtap="onShare" wx:if="{{showShare}}">
+    <view class="interaction-icon">
+      <text class="icon">📤</text>
+    </view>
+    <text class="interaction-text">{{formatNumber(feedbackStats.shares)}}</text>
+  </button>
+
+  <!-- 评分按钮 -->
+  <view class="interaction-item" bindtap="showRatingModal" wx:if="{{showRating}}">
+    <view class="interaction-icon">
+      <text class="icon">⭐</text>
+    </view>
+    <text class="interaction-text">{{feedbackStats.averageRating || '评分'}}</text>
+  </view>
+</view>
+
+<!-- 评论弹窗 -->
+<view class="modal-overlay" wx:if="{{showCommentModal}}" bindtap="hideCommentModal">
+  <view class="modal-content comment-modal" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">添加评论</text>
+      <view class="modal-close" bindtap="hideCommentModal">✕</view>
+    </view>
+    
+    <view class="modal-body">
+      <textarea 
+        class="comment-input" 
+        placeholder="分享你的想法..." 
+        value="{{comment}}"
+        bindinput="onCommentInput"
+        maxlength="200"
+        auto-height
+      ></textarea>
+      <view class="comment-counter">{{comment.length}}/200</view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="btn btn-outline" bindtap="hideCommentModal">取消</button>
+      <button 
+        class="btn btn-primary" 
+        bindtap="submitComment"
+        disabled="{{submitting || !comment.trim()}}"
+        loading="{{submitting}}"
+      >
+        提交
+      </button>
+    </view>
+  </view>
+</view>
+
+<!-- 评分弹窗 -->
+<view class="modal-overlay" wx:if="{{showRatingModal}}" bindtap="hideRatingModal">
+  <view class="modal-content rating-modal" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">给这个推荐评分</text>
+      <view class="modal-close" bindtap="hideRatingModal">✕</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="rating-stars">
+        <view 
+          class="star {{index < rating ? 'active' : ''}}" 
+          wx:for="{{[1,2,3,4,5]}}" 
+          wx:key="*this"
+          wx:for-index="index"
+          data-rating="{{item}}"
+          bindtap="onRatingTap"
+        >
+          ⭐
+        </view>
+      </view>
+      <view class="rating-text">
+        <text wx:if="{{rating === 0}}">请选择评分</text>
+        <text wx:elif="{{rating === 1}}">很差</text>
+        <text wx:elif="{{rating === 2}}">较差</text>
+        <text wx:elif="{{rating === 3}}">一般</text>
+        <text wx:elif="{{rating === 4}}">不错</text>
+        <text wx:elif="{{rating === 5}}">很棒</text>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="btn btn-outline" bindtap="hideRatingModal">取消</button>
+      <button 
+        class="btn btn-primary" 
+        bindtap="submitRating"
+        disabled="{{submitting || rating === 0}}"
+        loading="{{submitting}}"
+      >
+        提交评分
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,263 @@
+<!--pages/diet-history/detail.wxml-->
+<view class="container" wx:if="{{!loading}}">
+  <!-- 记录基本信息 -->
+  <view class="record-header card">
+    <view class="card-body">
+      <view class="header-info">
+        <view class="date-meal">
+          <text class="date-text">{{record.date}}</text>
+          <text class="meal-type">{{record.mealTypeName || record.mealType}}</text>
+          <text class="meal-time" wx:if="{{record.mealTime}}">{{record.mealTime}}</text>
+        </view>
+        <view class="calories-info">
+          <text class="calories-value">{{nutritionAnalysis.summary.totalCalories}}</text>
+          <text class="calories-unit">kcal</text>
+        </view>
+      </view>
+      
+      <view class="quick-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{nutritionAnalysis.summary.ingredientCount}}</text>
+          <text class="stat-label">种食材</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{nutritionAnalysis.summary.totalWeight}}</text>
+          <text class="stat-label">总重量(g)</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{nutritionDensityScore}}</text>
+          <text class="stat-label">营养密度</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 食材列表 -->
+  <view class="ingredients-section card">
+    <view class="card-header">
+      <text class="card-title">食材详情</text>
+    </view>
+    <view class="card-body">
+      <view class="ingredients-list">
+        <view 
+          class="ingredient-item" 
+          wx:for="{{record.ingredients}}" 
+          wx:key="ingredientId"
+          bindtap="viewIngredientDetail"
+          data-index="{{index}}"
+        >
+          <view class="ingredient-info">
+            <text class="ingredient-name">{{item.ingredientName}}</text>
+            <text class="ingredient-weight">{{item.weight}}g</text>
+          </view>
+          <view class="ingredient-nutrition">
+            <text class="nutrition-calories">{{item.nutrition.calories || 0}}kcal</text>
+            <view class="nutrition-macros">
+              <text class="macro-item">蛋白{{item.nutrition.protein || 0}}g</text>
+              <text class="macro-item">脂肪{{item.nutrition.fat || 0}}g</text>
+              <text class="macro-item">碳水{{item.nutrition.carbohydrates || 0}}g</text>
+            </view>
+          </view>
+          <view class="ingredient-arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 营养统计 -->
+  <view class="nutrition-section card">
+    <view class="card-header">
+      <text class="card-title">营养统计</text>
+      <button class="detail-btn" bindtap="toggleNutritionDetail">
+        {{showNutritionDetail ? '收起' : '详情'}}
+      </button>
+    </view>
+    <view class="card-body">
+      <!-- 主要营养素 -->
+      <view class="macronutrients">
+        <view class="macro-item">
+          <view class="macro-header">
+            <text class="macro-name">蛋白质</text>
+            <text class="macro-value">{{nutritionAnalysis.macronutrients.protein.amount}}g</text>
+          </view>
+          <view class="macro-bar">
+            <view class="macro-fill protein" style="width: {{nutritionAnalysis.macronutrients.protein.percentage}}%"></view>
+          </view>
+          <text class="macro-percentage">{{nutritionAnalysis.macronutrients.protein.percentage}}%</text>
+        </view>
+
+        <view class="macro-item">
+          <view class="macro-header">
+            <text class="macro-name">脂肪</text>
+            <text class="macro-value">{{nutritionAnalysis.macronutrients.fat.amount}}g</text>
+          </view>
+          <view class="macro-bar">
+            <view class="macro-fill fat" style="width: {{nutritionAnalysis.macronutrients.fat.percentage}}%"></view>
+          </view>
+          <text class="macro-percentage">{{nutritionAnalysis.macronutrients.fat.percentage}}%</text>
+        </view>
+
+        <view class="macro-item">
+          <view class="macro-header">
+            <text class="macro-name">碳水化合物</text>
+            <text class="macro-value">{{nutritionAnalysis.macronutrients.carbohydrates.amount}}g</text>
+          </view>
+          <view class="macro-bar">
+            <view class="macro-fill carbs" style="width: {{nutritionAnalysis.macronutrients.carbohydrates.percentage}}%"></view>
+          </view>
+          <text class="macro-percentage">{{nutritionAnalysis.macronutrients.carbohydrates.percentage}}%</text>
+        </view>
+      </view>
+
+      <!-- 详细营养信息 -->
+      <view class="detailed-nutrition" wx:if="{{showNutritionDetail}}">
+        <view class="nutrition-title">微量营养素</view>
+        <view class="micronutrients">
+          <view class="micro-item">
+            <text class="micro-name">膳食纤维</text>
+            <text class="micro-value">{{nutritionAnalysis.micronutrients.fiber}}g</text>
+          </view>
+          <view class="micro-item">
+            <text class="micro-name">维生素C</text>
+            <text class="micro-value">{{nutritionAnalysis.micronutrients.vitaminC}}mg</text>
+          </view>
+          <view class="micro-item">
+            <text class="micro-name">钙</text>
+            <text class="micro-value">{{nutritionAnalysis.micronutrients.calcium}}mg</text>
+          </view>
+          <view class="micro-item">
+            <text class="micro-name">铁</text>
+            <text class="micro-value">{{nutritionAnalysis.micronutrients.iron}}mg</text>
+          </view>
+        </view>
+
+        <!-- 营养密度评分 -->
+        <view class="nutrition-score">
+          <view class="score-header">
+            <text class="score-title">营养密度评分</text>
+            <text class="score-value">{{nutritionDensityScore}}/100</text>
+          </view>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{nutritionDensityScore}}%"></view>
+          </view>
+          <text class="score-description">
+            {{nutritionDensityScore >= 80 ? '营养密度很高' : nutritionDensityScore >= 60 ? '营养密度良好' : nutritionDensityScore >= 40 ? '营养密度一般' : '营养密度较低'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注信息 -->
+  <view class="notes-section card" wx:if="{{record.notes}}">
+    <view class="card-header">
+      <text class="card-title">备注</text>
+    </view>
+    <view class="card-body">
+      <text class="notes-text">{{record.notes}}</text>
+    </view>
+  </view>
+
+  <!-- 图片展示 -->
+  <view class="images-section card" wx:if="{{record.images && record.images.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">图片记录</text>
+      <button class="add-image-btn" bindtap="addImage">添加</button>
+    </view>
+    <view class="card-body">
+      <view class="images-grid">
+        <view 
+          class="image-item" 
+          wx:for="{{record.images}}" 
+          wx:key="*this"
+        >
+          <image 
+            class="record-image" 
+            src="{{item}}" 
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-src="{{item}}"
+          />
+          <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions-section">
+    <view class="action-row">
+      <button class="action-btn primary" bindtap="editRecord">编辑记录</button>
+      <button class="action-btn secondary" bindtap="copyRecord">复制记录</button>
+    </view>
+    <view class="action-row">
+      <button class="action-btn secondary" bindtap="addToFavorites">添加收藏</button>
+      <button class="action-btn secondary" bindtap="exportRecord">导出记录</button>
+    </view>
+    <view class="action-row">
+      <button class="action-btn secondary" bindtap="viewSimilarRecords">相似记录</button>
+      <button class="action-btn danger" bindtap="deleteRecord">删除记录</button>
+    </view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 食材详情弹窗 -->
+<view class="modal-overlay" wx:if="{{showIngredientDetail}}" bindtap="closeIngredientDetail">
+  <view class="modal-content ingredient-modal" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">{{selectedIngredient.ingredientName}}</text>
+      <button class="close-btn" bindtap="closeIngredientDetail">×</button>
+    </view>
+    <view class="modal-body">
+      <view class="ingredient-detail-info">
+        <view class="detail-row">
+          <text class="detail-label">重量</text>
+          <text class="detail-value">{{selectedIngredient.weight}}g</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">热量</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.calories || 0}}kcal</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">蛋白质</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.protein || 0}}g</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">脂肪</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.fat || 0}}g</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">碳水化合物</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.carbohydrates || 0}}g</text>
+        </view>
+        <view class="detail-row" wx:if="{{selectedIngredient.nutrition.fiber}}">
+          <text class="detail-label">膳食纤维</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.fiber}}g</text>
+        </view>
+        <view class="detail-row" wx:if="{{selectedIngredient.nutrition.vitaminC}}">
+          <text class="detail-label">维生素C</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.vitaminC}}mg</text>
+        </view>
+        <view class="detail-row" wx:if="{{selectedIngredient.nutrition.calcium}}">
+          <text class="detail-label">钙</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.calcium}}mg</text>
+        </view>
+        <view class="detail-row" wx:if="{{selectedIngredient.nutrition.iron}}">
+          <text class="detail-label">铁</text>
+          <text class="detail-value">{{selectedIngredient.nutrition.iron}}mg</text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn" bindtap="viewIngredientNutrition" data-id="{{selectedIngredient.ingredientId}}">
+        查看详细信息
+      </button>
+    </view>
+  </view>
+</view>

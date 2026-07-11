@@ -1,0 +1,278 @@
+/* pages/diet-record/diet-record.wxss */
+
+.record-header {
+  margin-bottom: 30rpx;
+}
+
+.date-meal-selector {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.date-section,
+.meal-section,
+.time-section {
+  flex: 1;
+}
+
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.picker-value {
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+  text-align: center;
+}
+
+.added-ingredients {
+  margin-bottom: 30rpx;
+}
+
+.ingredients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.ingredient-item .card-body {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.ingredient-info {
+  flex: 1;
+}
+
+.ingredient-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.ingredient-amount {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.ingredient-nutrition {
+  min-width: 80rpx;
+}
+
+.nutrition-text {
+  font-size: 24rpx;
+  color: #1677FF;
+  font-weight: 500;
+}
+
+.ingredient-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  align-items: flex-end;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.quantity-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  background: #f0f0f0;
+  border: none;
+  font-size: 28rpx;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity-input {
+  width: 80rpx;
+  height: 60rpx;
+  text-align: center;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.remove-btn {
+  padding: 8rpx 16rpx;
+  background: #ffebee;
+  color: #f44336;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+}
+
+.add-ingredient-section {
+  margin-bottom: 30rpx;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: center;
+  gap: 30rpx;
+  margin-top: 20rpx;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+}
+
+.nutrition-summary {
+  margin-bottom: 30rpx;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calculating-indicator {
+  font-size: 22rpx;
+  color: #FF9800;
+  font-weight: normal;
+}
+
+.main-nutrients {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.other-nutrients {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item.primary .stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1677FF;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1677FF;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.nutrition-score {
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.score-label {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.score-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1677FF;
+  margin-bottom: 15rpx;
+}
+
+.score-bar {
+  height: 8rpx;
+  background: #e0e0e0;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1677FF, #4096FF);
+  transition: width 0.3s ease;
+}
+
+.calorie-distribution {
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.distribution-title {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  text-align: center;
+}
+
+.distribution-items {
+  display: flex;
+  justify-content: space-around;
+}
+
+.distribution-item {
+  text-align: center;
+}
+
+.item-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+.item-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1677FF;
+}
+
+.notes-section {
+  margin-bottom: 30rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background-color: #fff;
+  resize: none;
+}
+
+.save-section {
+  margin-bottom: 40rpx;
+}

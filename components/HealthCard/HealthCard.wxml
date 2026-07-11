@@ -1,0 +1,21 @@
+<view class="health-card {{type}} {{size}}" bindtap="onCardTap">
+  <view class="health-card-header" wx:if="{{showHeader}}">
+    <view class="health-card-icon" wx:if="{{icon}}">
+      <image src="{{icon}}" class="icon-image" />
+    </view>
+    <view class="health-card-title">{{title}}</view>
+    <view class="health-card-subtitle" wx:if="{{subtitle}}">{{subtitle}}</view>
+  </view>
+  
+  <view class="health-card-content">
+    <slot></slot>
+  </view>
+  
+  <view class="health-card-footer" wx:if="{{showFooter}}">
+    <slot name="footer"></slot>
+  </view>
+  
+  <view class="health-card-badge" wx:if="{{badge}}">
+    <text class="badge-text">{{badge}}</text>
+  </view>
+</view>

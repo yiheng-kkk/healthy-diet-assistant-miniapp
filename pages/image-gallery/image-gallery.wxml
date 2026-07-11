@@ -1,0 +1,52 @@
+<!--pages/image-gallery/image-gallery.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">图片资源画廊</text>
+    <text class="subtitle">浏览和测试所有图片资源</text>
+  </view>
+
+  <view class="category-tabs">
+    <scroll-view scroll-x="true" class="tab-scroll">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="tab-item {{currentCategory === item ? 'active' : ''}}"
+        data-category="{{item}}"
+        bindtap="switchCategory"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="image-grid">
+    <view
+      wx:for="{{imagesInCategory}}"
+      wx:for-item="image"
+      wx:key="{{image.id}}"
+      class="image-item"
+    >
+      <view class="image-container">
+        <image
+          src="{{image.url}}"
+          mode="aspectFill"
+          class="image"
+          bindload="onImageLoad"
+          binderror="onImageError"
+          data-id="{{image.id}}"
+        />
+        <view class="loading-indicator" wx:if="{{loadingImages[image.id]}}">
+          <view class="spinner"></view>
+        </view>
+        <view class="error-indicator" wx:if="{{errorImages[image.id]}}">
+          <text class="error-text">加载失败</text>
+        </view>
+      </view>
+      <text class="image-name">{{image.name}}</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">共 {{totalImages}} 张图片，当前显示 {{imagesInCategory.length}} 张</text>
+  </view>
+</view>

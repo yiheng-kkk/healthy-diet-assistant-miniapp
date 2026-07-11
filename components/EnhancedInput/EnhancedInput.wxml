@@ -1,0 +1,99 @@
+<!-- components/EnhancedInput/EnhancedInput.wxml -->
+<view class="{{getContainerClass()}}">
+  <!-- 标签 -->
+  <view class="input-label" wx:if="{{label}}">
+    <text class="label-text">{{label}}</text>
+    <text class="label-required" wx:if="{{required}}">*</text>
+  </view>
+  
+  <!-- 输入框容器 -->
+  <view class="input-wrapper {{getInputClass()}}">
+    <!-- 前缀图标 -->
+    <view class="input-prefix" wx:if="{{prefixIcon}}" bindtap="onPrefixIconTap">
+      <view class="icon icon-{{prefixIcon}}"></view>
+    </view>
+    
+    <!-- 输入框 -->
+    <input 
+      wx:if="{{type !== 'textarea'}}"
+      class="input-field"
+      type="{{type === 'password' && !showPassword ? 'password' : 'text'}}"
+      value="{{inputValue}}"
+      placeholder="{{placeholder}}"
+      disabled="{{disabled}}"
+      maxlength="{{maxlength}}"
+      focus="{{autoFocus}}"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+      bindconfirm="onConfirm"
+    />
+    
+    <!-- 多行文本框 -->
+    <textarea 
+      wx:elif="{{type === 'textarea'}}"
+      class="input-field textarea-field"
+      value="{{inputValue}}"
+      placeholder="{{placeholder}}"
+      disabled="{{disabled}}"
+      maxlength="{{maxlength}}"
+      focus="{{autoFocus}}"
+      auto-height
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+      bindconfirm="onConfirm"
+    />
+    
+    <!-- 清除按钮 -->
+    <view 
+      class="input-clear" 
+      wx:if="{{clearable && inputValue && !disabled}}" 
+      bindtap="onClear"
+    >
+      <view class="icon icon-x"></view>
+    </view>
+    
+    <!-- 密码显示切换 -->
+    <view 
+      class="input-password-toggle" 
+      wx:if="{{type === 'password'}}" 
+      bindtap="togglePassword"
+    >
+      <view class="icon icon-{{showPassword ? 'eye-off' : 'eye'}}"></view>
+    </view>
+    
+    <!-- 后缀图标 -->
+    <view class="input-suffix" wx:if="{{suffixIcon}}" bindtap="onSuffixIconTap">
+      <view class="icon icon-{{suffixIcon}}"></view>
+    </view>
+    
+    <!-- 验证状态图标 -->
+    <view class="input-status" wx:if="{{hasError || hasSuccess}}">
+      <view class="icon icon-{{hasError ? 'x-circle' : 'check-circle'}}"></view>
+    </view>
+  </view>
+  
+  <!-- 底部信息区域 -->
+  <view class="input-footer" wx:if="{{currentErrorMessage || currentSuccessMessage || helpText || showCount}}">
+    <!-- 错误消息 -->
+    <view class="input-message error-message" wx:if="{{hasError && currentErrorMessage}}">
+      {{currentErrorMessage}}
+    </view>
+    
+    <!-- 成功消息 -->
+    <view class="input-message success-message" wx:elif="{{hasSuccess && currentSuccessMessage}}">
+      {{currentSuccessMessage}}
+    </view>
+    
+    <!-- 帮助文本 -->
+    <view class="input-message help-message" wx:elif="{{helpText}}">
+      {{helpText}}
+    </view>
+    
+    <!-- 字符计数 -->
+    <view class="input-count" wx:if="{{showCount}}">
+      {{getCharCount()}}
+    </view>
+  </view>
+</view>

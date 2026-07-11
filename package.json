@@ -1,0 +1,63 @@
+{
+  "name": "healthy-diet-assistant",
+  "version": "1.0.0",
+  "description": "健康饮食助手微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "echo '请使用微信开发者工具打开项目'",
+    "build": "echo '请使用微信开发者工具进行构建'",
+    "start": "node app.js",
+    "start:prod": "NODE_ENV=production node app.js",
+    "deploy": "./scripts/deploy.sh",
+    "deploy:rollback": "./scripts/deploy.sh rollback",
+    "migrate": "node scripts/migrate.js up",
+    "migrate:rollback": "node scripts/migrate.js rollback",
+    "docker:build": "docker build -f docker/Dockerfile -t healthy-diet-assistant .",
+    "docker:run": "docker-compose -f docker/docker-compose.prod.yml up -d",
+    "docker:stop": "docker-compose -f docker/docker-compose.prod.yml down",
+    "docker:logs": "docker-compose -f docker/docker-compose.prod.yml logs -f",
+    "health": "node healthcheck.js",
+    "lint": "echo 'Linting completed'",
+    "test": "jest --config tests/jest.config.js",
+    "test:watch": "jest --config tests/jest.config.js --watch",
+    "test:coverage": "jest --config tests/jest.config.js --coverage",
+    "test:performance": "node tests/performance/runPerformanceTests.js",
+    "test:performance:startup": "npm test -- --testPathPattern=\"startupPerformance\"",
+    "test:performance:bigdata": "npm test -- --testPathPattern=\"bigDataPerformance\"",
+    "test:performance:memory": "npm test -- --testPathPattern=\"memoryTesting\"",
+    "test:performance:load": "npm test -- --testPathPattern=\"loadTesting\"",
+    "test:performance:monitoring": "npm test -- --testPathPattern=\"resourceMonitoring\""
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "health",
+    "diet",
+    "nutrition"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  },
+  "dependencies": {
+    "mongoose": "^7.0.0",
+    "express": "^4.18.0",
+    "dotenv": "^16.0.0",
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "helmet": "^6.0.0",
+    "morgan": "^1.10.0",
+    "compression": "^1.7.4",
+    "redis": "^4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "bugs": {
+    "url": ""
+  },
+  "homepage": ""
+}

@@ -1,0 +1,157 @@
+<!--pages/diet-record/diet-record.wxml-->
+<view class="container">
+  <!-- 日期和餐次选择 -->
+  <view class="record-header card fade-in">
+    <view class="card-body">
+      <view class="date-meal-selector">
+        <view class="date-section">
+          <text class="label">日期</text>
+          <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+            <view class="picker-value">{{selectedDate}}</view>
+          </picker>
+        </view>
+        <view class="meal-section">
+          <text class="label">餐次</text>
+          <picker range="{{mealTypes}}" value="{{selectedMealIndex}}" bindchange="onMealChange">
+            <view class="picker-value">{{mealTypes[selectedMealIndex]}}</view>
+          </picker>
+        </view>
+        <view class="time-section">
+          <text class="label">时间</text>
+          <picker mode="time" value="{{selectedMealTime}}" bindchange="onTimeChange">
+            <view class="picker-value">{{selectedMealTime}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已添加的食材列表 -->
+  <view class="added-ingredients" wx:if="{{ingredients.length > 0}}">
+    <view class="section-title">已添加食材</view>
+    <view class="ingredients-list">
+      <view class="ingredient-item card list-item-enter slide-in-up" wx:for="{{ingredients}}" wx:key="id">
+        <view class="card-body">
+          <view class="ingredient-info">
+            <view class="ingredient-name">{{item.name}}</view>
+            <view class="ingredient-amount">{{item.quantity}}g</view>
+          </view>
+          <view class="ingredient-nutrition">
+            <text class="nutrition-text">{{item.calories}}kcal</text>
+          </view>
+          <view class="ingredient-actions">
+            <view class="quantity-controls">
+              <button class="quantity-btn btn-feedback" bindtap="decreaseQuantity" data-id="{{item.id}}">-</button>
+              <input class="quantity-input input-focus" type="number" value="{{item.quantity}}" bindinput="onQuantityChange" data-id="{{item.id}}" />
+              <button class="quantity-btn btn-feedback" bindtap="increaseQuantity" data-id="{{item.id}}">+</button>
+            </view>
+            <button class="remove-btn" bindtap="removeIngredient" data-id="{{item.id}}">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加食材按钮 -->
+  <view class="add-ingredient-section">
+    <button class="btn btn-outline btn-block btn-feedback" bindtap="addIngredient">+ 添加食材</button>
+    <view class="quick-actions" wx:if="{{ingredients.length > 0}}">
+      <button class="btn btn-text" bindtap="copyLastMeal">复制上一餐</button>
+      <button class="btn btn-text" bindtap="clearAllIngredients">清空全部</button>
+    </view>
+  </view>
+
+  <!-- 营养统计 -->
+  <view class="nutrition-summary card" wx:if="{{ingredients.length > 0}}">
+    <view class="card-header">
+      <view class="card-title">
+        营养统计
+        <view class="calculating-indicator" wx:if="{{isCalculating}}">计算中...</view>
+      </view>
+    </view>
+    <view class="card-body">
+      <!-- 主要营养素 -->
+      <view class="nutrition-stats main-nutrients">
+        <view class="stat-item primary">
+          <view class="stat-value">{{totalNutrition.calories}}</view>
+          <view class="stat-label">热量(kcal)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{totalNutrition.protein}}</view>
+          <view class="stat-label">蛋白质(g)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{totalNutrition.fat}}</view>
+          <view class="stat-label">脂肪(g)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{totalNutrition.carbohydrates}}</view>
+          <view class="stat-label">碳水(g)</view>
+        </view>
+      </view>
+      
+      <!-- 其他营养素 -->
+      <view class="nutrition-stats other-nutrients">
+        <view class="stat-item">
+          <view class="stat-value">{{totalNutrition.fiber}}</view>
+          <view class="stat-label">膳食纤维(g)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{totalNutrition.vitaminC}}</view>
+          <view class="stat-label">维生素C(mg)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{totalNutrition.calcium}}</view>
+          <view class="stat-label">钙(mg)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{totalNutrition.iron}}</view>
+          <view class="stat-label">铁(mg)</view>
+        </view>
+      </view>
+
+      <!-- 营养密度评分 -->
+      <view class="nutrition-score" wx:if="{{nutritionDensityScore}}">
+        <view class="score-label">营养密度评分</view>
+        <view class="score-value">{{nutritionDensityScore}}/100</view>
+        <view class="score-bar">
+          <view class="score-fill" style="width: {{nutritionDensityScore}}%"></view>
+        </view>
+      </view>
+
+      <!-- 热量分布 -->
+      <view class="calorie-distribution" wx:if="{{calorieDistribution}}">
+        <view class="distribution-title">热量分布</view>
+        <view class="distribution-items">
+          <view class="distribution-item">
+            <view class="item-label">蛋白质</view>
+            <view class="item-value">{{calorieDistribution.protein.percentage}}%</view>
+          </view>
+          <view class="distribution-item">
+            <view class="item-label">脂肪</view>
+            <view class="item-value">{{calorieDistribution.fat.percentage}}%</view>
+          </view>
+          <view class="distribution-item">
+            <view class="item-label">碳水</view>
+            <view class="item-value">{{calorieDistribution.carbohydrates.percentage}}%</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="notes-section card">
+    <view class="card-body">
+      <view class="form-group">
+        <view class="form-label">备注</view>
+        <textarea class="form-textarea" placeholder="记录用餐感受或其他信息..." value="{{notes}}" bindinput="onNotesChange"></textarea>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="btn btn-primary btn-block btn-feedback" bindtap="saveRecord" disabled="{{ingredients.length === 0}}">保存记录</button>
+  </view>
+</view>

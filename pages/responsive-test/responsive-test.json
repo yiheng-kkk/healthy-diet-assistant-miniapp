@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "响应式测试",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f8f9fa"
+}

@@ -1,0 +1,529 @@
+/* styles/animations.wxss */
+/* 用户交互动画样式 */
+
+/* ==================== 页面转场动画 ==================== */
+
+/* 淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 滑入动画 */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-up {
+  animation: slideInUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-down {
+  animation: slideInDown 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 缩放动画 */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zoom-in {
+  animation: zoomIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.zoom-out {
+  animation: zoomOut 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==================== 交互反馈动画 ==================== */
+
+/* 按钮点击反馈 */
+.btn-feedback {
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-feedback:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 卡片点击反馈 */
+.card-feedback {
+  transition: all 0.3s ease;
+}
+
+.card-feedback:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 列表项点击反馈 */
+.list-item-feedback {
+  transition: background-color 0.2s ease;
+}
+
+.list-item-feedback:active {
+  background-color: rgba(76, 175, 80, 0.05);
+}
+
+/* 图标点击反馈 */
+.icon-feedback {
+  transition: all 0.2s ease;
+}
+
+.icon-feedback:active {
+  transform: scale(1.1);
+  color: #1677FF;
+}
+
+/* ==================== 加载动画 ==================== */
+
+/* 旋转加载 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* 脉冲加载 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* 波浪加载 */
+@keyframes wave {
+  0%, 60%, 100% {
+    transform: initial;
+  }
+  30% {
+    transform: translateY(-15px);
+  }
+}
+
+.loading-wave {
+  display: inline-block;
+}
+
+.loading-wave .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #1677FF;
+  margin: 0 2px;
+  animation: wave 1.4s ease-in-out infinite both;
+}
+
+.loading-wave .dot:nth-child(1) { animation-delay: -0.32s; }
+.loading-wave .dot:nth-child(2) { animation-delay: -0.16s; }
+.loading-wave .dot:nth-child(3) { animation-delay: 0s; }
+
+/* 骨架屏加载 */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 300px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+.skeleton-text {
+  height: 16px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+.skeleton-title {
+  height: 20px;
+  width: 60%;
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+
+.skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+}
+
+/* ==================== 状态指示动画 ==================== */
+
+/* 成功状态 */
+@keyframes checkmark {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.success-checkmark {
+  stroke-dasharray: 100;
+  animation: checkmark 0.6s ease-in-out;
+}
+
+/* 错误状态 */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+.error-shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+/* 警告状态 */
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.warning-bounce {
+  animation: bounce 1s ease-in-out;
+}
+
+/* ==================== 表单交互动画 ==================== */
+
+/* 输入框聚焦动画 */
+.input-focus {
+  transition: all 0.3s ease;
+}
+
+.input-focus:focus {
+  border-color: #1677FF;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+  transform: scale(1.02);
+}
+
+/* 标签浮动动画 */
+.floating-label {
+  position: relative;
+}
+
+.floating-label .label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 16px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.floating-label .input:focus + .label,
+.floating-label .input:not(:placeholder-shown) + .label {
+  top: -8px;
+  left: 8px;
+  font-size: 12px;
+  color: #1677FF;
+  background: white;
+  padding: 0 4px;
+}
+
+/* 表单验证动画 */
+.form-field-error {
+  animation: shake 0.6s ease-in-out;
+  border-color: #F44336 !important;
+}
+
+.form-field-success {
+  border-color: #1677FF !important;
+  animation: pulse 0.6s ease-in-out;
+}
+
+/* ==================== 列表动画 ==================== */
+
+/* 列表项进入动画 */
+.list-item-enter {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.list-item-enter:nth-child(1) { animation-delay: 0.1s; }
+.list-item-enter:nth-child(2) { animation-delay: 0.2s; }
+.list-item-enter:nth-child(3) { animation-delay: 0.3s; }
+.list-item-enter:nth-child(4) { animation-delay: 0.4s; }
+.list-item-enter:nth-child(5) { animation-delay: 0.5s; }
+
+/* 列表项删除动画 */
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.list-item-remove {
+  animation: slideOutRight 0.3s ease-in;
+}
+
+/* ==================== 模态框动画 ==================== */
+
+/* 模态框背景 */
+@keyframes modalBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-backdrop {
+  animation: modalBackdropFadeIn 0.3s ease-out;
+}
+
+/* 模态框内容 */
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-content-enter {
+  animation: modalSlideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==================== 通知动画 ==================== */
+
+/* 通知滑入 */
+@keyframes notificationSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-enter {
+  animation: notificationSlideIn 0.4s ease-out;
+}
+
+/* 通知滑出 */
+@keyframes notificationSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.notification-exit {
+  animation: notificationSlideOut 0.3s ease-in;
+}
+
+/* ==================== 工具类 ==================== */
+
+/* 延迟动画 */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* 动画持续时间 */
+.duration-fast { animation-duration: 0.2s; }
+.duration-normal { animation-duration: 0.3s; }
+.duration-slow { animation-duration: 0.5s; }
+
+/* 动画缓动函数 */
+.ease-in { animation-timing-function: ease-in; }
+.ease-out { animation-timing-function: ease-out; }
+.ease-in-out { animation-timing-function: ease-in-out; }
+.ease-bounce { animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+
+/* 无限循环 */
+.infinite { animation-iteration-count: infinite; }
+
+/* 暂停动画 */
+.paused { animation-play-state: paused; }
+
+/* 禁用动画（用于性能优化或用户偏好） */
+.no-animation {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* ==================== 响应式动画 ==================== */
+
+/* 减少动画（用户偏好或低性能设备） */
+@media (prefers-reduced-motion: reduce) {
+  .slide-in-up,
+  .slide-in-down,
+  .slide-in-left,
+  .slide-in-right,
+  .fade-in,
+  .fade-out,
+  .scale-in,
+  .scale-out,
+  .bounce-in,
+  .bounce-out,
+  .shake,
+  .pulse,
+  .rotate,
+  .flip,
+  .modal-content-enter,
+  .modal-content-exit,
+  .notification-enter,
+  .notification-exit {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 小屏幕优化 */
+@media (max-width: 400px) {
+  .slide-in-up,
+  .slide-in-down,
+  .slide-in-left,
+  .slide-in-right {
+    animation-duration: 0.25s;
+  }
+  
+  .modal-content-enter {
+    animation-duration: 0.3s;
+  }
+  
+  .btn-feedback:active {
+    transform: scale(0.97);
+  }
+}

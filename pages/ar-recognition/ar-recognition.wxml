@@ -1,0 +1,158 @@
+<!--pages/ar-recognition/ar-recognition.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar" style="height: {{deviceInfo.statusBarHeight}}px;"></view>
+  
+  <!-- 相机预览 -->
+  <camera class="camera-preview" 
+          device-position="back" 
+          flash="off" 
+          binderror="onCameraError"
+          bindready="onCameraReady">
+    
+    <!-- 顶部工具栏 -->
+    <view class="top-toolbar">
+      <view class="toolbar-left">
+        <view class="tool-btn" bindtap="goBack">
+          <text class="tool-icon">‹</text>
+        </view>
+      </view>
+      <view class="toolbar-center">
+        <text class="toolbar-title">AI+AR热量识别</text>
+      </view>
+      <view class="toolbar-right">
+        <view class="tool-btn" bindtap="toggleFlash">
+          <text class="tool-icon">💡</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 扫描框 -->
+    <view class="scan-frame">
+      <view class="frame-corner top-left"></view>
+      <view class="frame-corner top-right"></view>
+      <view class="frame-corner bottom-left"></view>
+      <view class="frame-corner bottom-right"></view>
+      <view class="scan-line {{isScanning ? 'scanning' : ''}}"></view>
+    </view>
+
+    <!-- 识别结果覆盖层 -->
+    <view class="recognition-overlay" wx:if="{{recognitionResult}}">
+      <!-- 食物标识 -->
+      <view class="food-marker" style="left: {{markerPosition.x}}rpx; top: {{markerPosition.y}}rpx;">
+        <view class="marker-dot"></view>
+        <view class="marker-line"></view>
+        <view class="marker-info">
+          <text class="food-name">{{recognitionResult.name}}</text>
+          <text class="food-calories">{{recognitionResult.calories}} kcal</text>
+        </view>
+      </view>
+
+      <!-- 营养成分标识 -->
+      <view class="nutrition-markers">
+        <view class="nutrition-marker" wx:for="{{recognitionResult.nutrients}}" wx:key="name"
+              style="left: {{item.x}}rpx; top: {{item.y}}rpx;">
+          <view class="nutrient-dot" style="background: {{item.color}};"></view>
+          <text class="nutrient-label">{{item.name}}</text>
+          <text class="nutrient-value">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部控制栏 -->
+    <view class="bottom-controls">
+      <!-- 识别提示 -->
+      <view class="recognition-hint" wx:if="{{!recognitionResult}}">
+        <text class="hint-text">将食物放在扫描框内</text>
+        <text class="hint-subtext">AI会自动识别并分析营养成分</text>
+      </view>
+
+      <!-- 拍照按钮 -->
+      <view class="capture-section">
+        <view class="capture-btn {{isCapturing ? 'capturing' : ''}}" bindtap="capturePhoto">
+          <view class="capture-inner">
+            <text class="capture-icon" wx:if="{{!isCapturing}}">📷</text>
+            <view class="loading-spinner" wx:if="{{isCapturing}}"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 功能按钮 -->
+      <view class="function-buttons">
+        <view class="func-btn" bindtap="openGallery">
+          <text class="func-icon">🖼️</text>
+          <text class="func-text">相册</text>
+        </view>
+        <view class="func-btn" bindtap="showHistory">
+          <text class="func-icon">📋</text>
+          <text class="func-text">历史</text>
+        </view>
+      </view>
+    </view>
+  </camera>
+
+  <!-- 识别结果详情弹窗 -->
+  <view class="result-modal {{showResultModal ? 'show' : ''}}" wx:if="{{recognitionResult}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">识别结果</text>
+        <view class="modal-close" bindtap="closeResultModal">
+          <text class="close-icon">×</text>
+        </view>
+      </view>
+
+      <view class="result-details">
+        <!-- 食物图片 -->
+        <view class="food-preview">
+          <image class="food-image" src="{{capturedImage}}" mode="aspectFill"></image>
+          <view class="confidence-badge">
+            <text class="confidence-text">准确度 {{recognitionResult.confidence}}%</text>
+          </view>
+        </view>
+
+        <!-- 基础信息 -->
+        <view class="basic-info">
+          <text class="food-name-large">{{recognitionResult.name}}</text>
+          <text class="food-calories-large">{{recognitionResult.calories}} kcal</text>
+        </view>
+
+        <!-- 营养成分详情 -->
+        <view class="nutrition-details">
+          <view class="nutrition-header">
+            <text class="section-title">营养成分</text>
+            <text class="serving-size">每100g</text>
+          </view>
+          
+          <view class="nutrition-grid">
+            <view class="nutrition-item" wx:for="{{recognitionResult.detailedNutrients}}" wx:key="name">
+              <view class="nutrient-icon" style="background: {{item.color}};"></view>
+              <view class="nutrient-info">
+                <text class="nutrient-name">{{item.name}}</text>
+                <text class="nutrient-amount">{{item.amount}}{{item.unit}}</text>
+              </view>
+              <view class="nutrient-bar">
+                <view class="nutrient-progress" style="width: {{item.percentage}}%; background: {{item.color}};"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 健康建议 -->
+        <view class="health-advice" wx:if="{{recognitionResult.advice}}">
+          <text class="advice-title">💡 健康建议</text>
+          <text class="advice-content">{{recognitionResult.advice}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="modal-actions">
+          <button class="action-btn secondary" bindtap="retakePhoto">
+            <text class="btn-text">重新拍摄</text>
+          </button>
+          <button class="action-btn primary" bindtap="saveResult">
+            <text class="btn-text">记录</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,281 @@
+<!--pages/knowledge/knowledge.wxml-->
+<view class="knowledge-container">
+  <!-- 顶部导航栏 -->
+  <view class="header-section">
+    <view class="header-tabs">
+      <view 
+        class="tab-item {{activeTab === 'category' ? 'active' : ''}}"
+        data-tab="category"
+        bindtap="onTabChange"
+      >
+        分类浏览
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'popular' ? 'active' : ''}}"
+        data-tab="popular"
+        bindtap="onTabChange"
+      >
+        热门文章
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'latest' ? 'active' : ''}}"
+        data-tab="latest"
+        bindtap="onTabChange"
+      >
+        最新文章
+      </view>
+    </view>
+    
+    <!-- 搜索和筛选按钮 -->
+    <view class="header-actions">
+      <view class="action-btn" bindtap="onShowSearch">
+        <text class="iconfont icon-search">🔍</text>
+      </view>
+      <view class="action-btn" bindtap="onShowFilter" wx:if="{{selectedCategory}}">
+        <text class="iconfont icon-filter">🔽</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-section {{showSearchBar ? 'show' : ''}}">
+    <view class="search-bar">
+      <input 
+        class="search-input" 
+        placeholder="搜索健康知识..." 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        focus="{{showSearchBar}}"
+      />
+      <view class="search-actions">
+        <view class="search-clear" bindtap="onSearchClear" wx:if="{{searchKeyword}}">
+          <text class="iconfont icon-close">✕</text>
+        </view>
+        <view class="search-cancel" bindtap="onHideSearch">取消</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类浏览 -->
+  <view class="category-section" wx:if="{{activeTab === 'category' && !isSearching}}">
+    <view class="section-title">知识分类</view>
+    <view class="category-grid">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="_id"
+        class="category-card {{selectedCategory === item.name ? 'active' : ''}}"
+        data-category="{{item.name}}"
+        bindtap="onCategorySelect"
+      >
+        <view class="category-icon" style="background-color: {{item.color}}">
+          <text class="iconfont {{item.icon || 'icon-book'}}">📚</text>
+        </view>
+        <view class="category-name">{{item.name}}</view>
+        <view class="category-count">{{item.articleCount}}篇文章</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门文章 -->
+  <view class="popular-section" wx:if="{{activeTab === 'popular' && !isSearching}}">
+    <view class="section-title">热门文章</view>
+    <view class="article-list">
+      <view 
+        wx:for="{{popularArticles}}" 
+        wx:key="_id"
+        class="article-card"
+        data-id="{{item._id}}"
+        bindtap="onArticleClick"
+      >
+        <view class="article-image" wx:if="{{item.mediaUrls.length > 0}}">
+          <image src="{{item.mediaUrls[0]}}" mode="aspectFill" />
+        </view>
+        <view class="article-content">
+          <view class="article-title">{{item.title}}</view>
+          <view class="article-meta">
+            <text class="category">{{item.category}}</text>
+            <text class="difficulty {{item.difficulty}}">{{item.difficulty === 'beginner' ? '入门' : item.difficulty === 'intermediate' ? '进阶' : '高级'}}</text>
+            <text class="reading-time">{{item.readingTime}}分钟</text>
+            <text class="views">{{item.views}}次阅读</text>
+          </view>
+          <view class="article-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新文章 -->
+  <view class="latest-section" wx:if="{{activeTab === 'latest' && !isSearching}}">
+    <view class="section-title">最新文章</view>
+    <view class="article-list">
+      <view 
+        wx:for="{{latestArticles}}" 
+        wx:key="_id"
+        class="article-card"
+        data-id="{{item._id}}"
+        bindtap="onArticleClick"
+      >
+        <view class="article-image" wx:if="{{item.mediaUrls.length > 0}}">
+          <image src="{{item.mediaUrls[0]}}" mode="aspectFill" />
+        </view>
+        <view class="article-content">
+          <view class="article-title">{{item.title}}</view>
+          <view class="article-meta">
+            <text class="category">{{item.category}}</text>
+            <text class="difficulty {{item.difficulty}}">{{item.difficulty === 'beginner' ? '入门' : item.difficulty === 'intermediate' ? '进阶' : '高级'}}</text>
+            <text class="reading-time">{{item.readingTime}}分钟</text>
+            <text class="likes">{{item.likes}}个赞</text>
+          </view>
+          <view class="article-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类文章列表 -->
+  <view class="category-articles-section" wx:if="{{selectedCategory && !isSearching}}">
+    <view class="section-title">{{selectedCategory}} - 相关文章</view>
+    <view class="article-list">
+      <view 
+        wx:for="{{articles}}" 
+        wx:key="_id"
+        class="article-card"
+        data-id="{{item._id}}"
+        bindtap="onArticleClick"
+      >
+        <view class="article-image" wx:if="{{item.mediaUrls.length > 0}}">
+          <image src="{{item.mediaUrls[0]}}" mode="aspectFill" />
+        </view>
+        <view class="article-content">
+          <view class="article-title">{{item.title}}</view>
+          <view class="article-meta">
+            <text class="difficulty {{item.difficulty}}">{{item.difficulty === 'beginner' ? '入门' : item.difficulty === 'intermediate' ? '进阶' : '高级'}}</text>
+            <text class="reading-time">{{item.readingTime}}分钟</text>
+            <text class="views">{{item.views}}次阅读</text>
+            <text class="likes">{{item.likes}}个赞</text>
+          </view>
+          <view class="article-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results-section" wx:if="{{isSearching}}">
+    <view class="section-title">搜索结果 ({{searchResults.length}})</view>
+    <view class="article-list" wx:if="{{searchResults.length > 0}}">
+      <view 
+        wx:for="{{searchResults}}" 
+        wx:key="_id"
+        class="article-card"
+        data-id="{{item._id}}"
+        bindtap="onArticleClick"
+      >
+        <view class="article-image" wx:if="{{item.mediaUrls.length > 0}}">
+          <image src="{{item.mediaUrls[0]}}" mode="aspectFill" />
+        </view>
+        <view class="article-content">
+          <view class="article-title">{{item.title}}</view>
+          <view class="article-meta">
+            <text class="category">{{item.category}}</text>
+            <text class="difficulty {{item.difficulty}}">{{item.difficulty === 'beginner' ? '入门' : item.difficulty === 'intermediate' ? '进阶' : '高级'}}</text>
+            <text class="reading-time">{{item.readingTime}}分钟</text>
+            <text class="views">{{item.views}}次阅读</text>
+          </view>
+          <view class="article-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 搜索无结果 -->
+    <view class="empty-container" wx:if="{{searchResults.length === 0 && !loading}}">
+      <view class="empty-icon">🔍</view>
+      <view class="empty-text">未找到相关文章</view>
+      <view class="empty-tip">试试其他关键词吧</view>
+    </view>
+  </view>
+
+  <!-- 筛选面板 -->
+  <view class="filter-panel {{showFilterPanel ? 'show' : ''}}" wx:if="{{selectedCategory}}">
+    <view class="filter-mask" bindtap="onHideFilter"></view>
+    <view class="filter-content">
+      <view class="filter-header">
+        <view class="filter-title">筛选条件</view>
+        <view class="filter-close" bindtap="onHideFilter">
+          <text class="iconfont icon-close">✕</text>
+        </view>
+      </view>
+      
+      <!-- 难度筛选 -->
+      <view class="filter-section">
+        <view class="filter-label">难度级别</view>
+        <view class="filter-options">
+          <view 
+            class="filter-option {{selectedDifficulty === 'beginner' ? 'active' : ''}}"
+            data-difficulty="beginner"
+            bindtap="onDifficultySelect"
+          >
+            入门
+          </view>
+          <view 
+            class="filter-option {{selectedDifficulty === 'intermediate' ? 'active' : ''}}"
+            data-difficulty="intermediate"
+            bindtap="onDifficultySelect"
+          >
+            进阶
+          </view>
+          <view 
+            class="filter-option {{selectedDifficulty === 'advanced' ? 'active' : ''}}"
+            data-difficulty="advanced"
+            bindtap="onDifficultySelect"
+          >
+            高级
+          </view>
+        </view>
+      </view>
+      
+      <!-- 标签筛选 -->
+      <view class="filter-section">
+        <view class="filter-label">相关标签</view>
+        <view class="filter-tags">
+          <view 
+            wx:for="{{availableTags}}" 
+            wx:key="*this"
+            class="filter-tag {{selectedTags.indexOf(item) > -1 ? 'active' : ''}}"
+            data-tag="{{item}}"
+            bindtap="onTagSelect"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+      
+      <view class="filter-actions">
+        <view class="filter-reset" bindtap="onResetFilter">重置</view>
+        <view class="filter-apply" bindtap="onApplyFilter">应用</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{!loading && activeTab === 'category' && categories.length === 0}}">
+    <view class="empty-icon">📚</view>
+    <view class="empty-text">暂无知识分类</view>
+    <view class="empty-tip">请稍后再试</view>
+  </view>
+</view>

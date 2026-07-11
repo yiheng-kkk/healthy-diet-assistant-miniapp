@@ -1,0 +1,84 @@
+<!--pages/debug/debug.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">调试工具</text>
+    <text class="subtitle">语法错误诊断</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">语法测试结果</text>
+    <view class="test-results">
+      <view 
+        wx:for="{{testResults}}" 
+        wx:key="test"
+        class="test-item {{item.status}}"
+      >
+        <text class="test-name">{{item.test}}</text>
+        <text class="test-status">{{item.status}}</text>
+        <text wx:if="{{item.error}}" class="test-error">{{item.error}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn primary" bindtap="getErrorReport">获取错误报告</button>
+    <button class="btn secondary" bindtap="clearErrors">清除错误记录</button>
+    <button class="btn info" bindtap="analyzeCode">分析代码</button>
+    <button class="btn warning" bindtap="triggerTestError">触发测试错误</button>
+  </view>
+
+  <view wx:if="{{errorReport}}" class="error-report">
+    <text class="section-title">错误报告</text>
+    <view class="report-stats">
+      <text>总错误数: {{errorReport.totalErrors}}</text>
+      <text>语法错误: {{errorReport.errorTypes.syntax || 0}}</text>
+      <text>引用错误: {{errorReport.errorTypes.reference || 0}}</text>
+      <text>其他错误: {{errorReport.errorTypes.other || 0}}</text>
+    </view>
+    
+    <view wx:if="{{errorReport.recentErrors.length > 0}}" class="recent-errors">
+      <text class="subsection-title">最近错误</text>
+      <view 
+        wx:for="{{errorReport.recentErrors}}" 
+        wx:key="timestamp"
+        class="error-item"
+      >
+        <text class="error-type">{{item.type}}</text>
+        <text class="error-message">{{item.message}}</text>
+        <text class="error-context">{{item.context}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{analysisResults}}" class="analysis-report">
+    <text class="section-title">代码分析结果</text>
+    <view class="analysis-summary">
+      <text>总文件数: {{analysisResults.overallSummary.totalFiles}}</text>
+      <text>总问题数: {{analysisResults.overallSummary.totalIssues}}</text>
+    </view>
+    
+    <view wx:if="{{analysisResults.files.length > 0}}" class="file-results">
+      <view 
+        wx:for="{{analysisResults.files}}" 
+        wx:key="filename"
+        class="file-result"
+      >
+        <text class="file-name">{{item.filename}}</text>
+        <text class="file-stats">{{item.issues.length}} 个问题</text>
+        
+        <view wx:if="{{item.issues.length > 0}}" class="file-issues">
+          <view 
+            wx:for="{{item.issues}}" 
+            wx:for-item="issue"
+            wx:key="line"
+            class="issue-item"
+          >
+            <text class="issue-line">第{{issue.line}}行</text>
+            <text class="issue-type">{{issue.type}}</text>
+            <text class="issue-message">{{issue.message}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

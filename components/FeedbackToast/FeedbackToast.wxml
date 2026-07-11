@@ -1,0 +1,23 @@
+<!-- components/FeedbackToast/FeedbackToast.wxml -->
+<view class="toast-container" wx:if="{{visible}}">
+  <!-- 背景遮罩 -->
+  <view class="toast-mask" bindtap="onMaskTap"></view>
+  
+  <!-- 提示内容 -->
+  <view class="{{getToastClass()}}">
+    <!-- 图标 -->
+    <view class="toast-icon" wx:if="{{showIcon}}">
+      <view class="icon icon-{{getIconName()}} {{type === 'loading' ? 'loading-spin' : ''}}"></view>
+    </view>
+    
+    <!-- 消息内容 -->
+    <view class="toast-message" wx:if="{{message}}">
+      {{message}}
+    </view>
+    
+    <!-- 关闭按钮 -->
+    <view class="toast-close" wx:if="{{closable}}" bindtap="onClose">
+      <view class="icon icon-x"></view>
+    </view>
+  </view>
+</view>

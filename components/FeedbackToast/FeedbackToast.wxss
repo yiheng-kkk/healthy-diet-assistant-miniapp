@@ -1,0 +1,187 @@
+/* components/FeedbackToast/FeedbackToast.wxss */
+@import '/styles/animations.wxss';
+@import '/styles/icons.wxss';
+
+.toast-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.toast-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: auto;
+}
+
+.feedback-toast {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 16rpx;
+  padding: 24rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  max-width: 80%;
+  min-width: 200rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateX(-50%) translateY(20rpx) scale(0.9);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==================== 位置样式 ==================== */
+.toast-top {
+  top: 20%;
+}
+
+.toast-center {
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}
+
+.toast-center.toast-show {
+  transform: translateX(-50%) translateY(-50%) scale(1);
+}
+
+.toast-bottom {
+  bottom: 30%;
+}
+
+/* ==================== 显示状态 ==================== */
+.toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.toast-animating {
+  pointer-events: none;
+}
+
+/* ==================== 类型样式 ==================== */
+.toast-success {
+  background: rgba(76, 175, 80, 0.95);
+}
+
+.toast-error {
+  background: rgba(244, 67, 54, 0.95);
+}
+
+.toast-warning {
+  background: rgba(255, 152, 0, 0.95);
+}
+
+.toast-info {
+  background: rgba(33, 150, 243, 0.95);
+}
+
+.toast-loading {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* ==================== 图标样式 ==================== */
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-icon .icon {
+  font-size: 36rpx;
+  color: currentColor;
+}
+
+.toast-icon .loading-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ==================== 消息样式 ==================== */
+.toast-message {
+  flex: 1;
+  font-size: 28rpx;
+  line-height: 1.4;
+  word-break: break-all;
+  text-align: center;
+}
+
+/* ==================== 关闭按钮 ==================== */
+.toast-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.toast-close:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.toast-close .icon {
+  font-size: 24rpx;
+  color: currentColor;
+}
+
+/* ==================== 响应式适配 ==================== */
+@media (max-width: 400px) {
+  .feedback-toast {
+    padding: 20rpx 24rpx;
+    gap: 12rpx;
+    border-radius: 12rpx;
+    max-width: 90%;
+    min-width: 160rpx;
+  }
+  
+  .toast-icon .icon {
+    font-size: 32rpx;
+  }
+  
+  .toast-message {
+    font-size: 26rpx;
+  }
+  
+  .toast-close {
+    width: 36rpx;
+    height: 36rpx;
+  }
+  
+  .toast-close .icon {
+    font-size: 20rpx;
+  }
+}
+
+/* ==================== 暗色模式支持 ==================== */
+@media (prefers-color-scheme: dark) {
+  .toast-success {
+    background: rgba(56, 142, 60, 0.95);
+  }
+  
+  .toast-error {
+    background: rgba(211, 47, 47, 0.95);
+  }
+  
+  .toast-warning {
+    background: rgba(245, 124, 0, 0.95);
+  }
+  
+  .toast-info {
+    background: rgba(25, 118, 210, 0.95);
+  }
+}

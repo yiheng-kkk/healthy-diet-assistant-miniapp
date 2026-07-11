@@ -1,0 +1,202 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar" style="height: {{deviceInfo.statusBarHeight}}px;"></view>
+  
+  <!-- 主要内容区域 -->
+  <scroll-view class="main-content" scroll-y="true">
+    <!-- 问候语和用户信息 -->
+    <view class="header-section">
+      <view class="greeting">{{greeting}}</view>
+      <view class="user-name">{{userInfo.nickName || '用户'}}</view>
+      <view class="date-info">{{currentDate}}</view>
+    </view>
+
+    <!-- 今日概览卡片 -->
+    <view class="overview-card">
+      <view class="card-header">
+        <text class="card-title">今日概览</text>
+        <text class="card-subtitle">轻松掌握</text>
+      </view>
+      
+      <!-- 热量环形图 -->
+      <view class="calorie-ring-container">
+        <view class="calorie-ring">
+          <canvas canvas-id="calorieRing" class="ring-canvas"></canvas>
+          <view class="ring-center">
+            <text class="calorie-number">{{todayCalories}}</text>
+            <text class="calorie-unit">kcal</text>
+          </view>
+        </view>
+        <view class="calorie-info">
+          <view class="calorie-item">
+            <text class="label">已摄入</text>
+            <text class="value">{{consumedCalories}}</text>
+          </view>
+          <view class="calorie-item">
+            <text class="label">运动消耗</text>
+            <text class="value">{{burnedCalories}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 营养素统计 -->
+      <view class="nutrition-stats">
+        <view class="nutrition-item">
+          <view class="nutrition-icon carbs"></view>
+          <text class="nutrition-label">碳水</text>
+          <text class="nutrition-value">{{nutritionStats.carbs}}g</text>
+        </view>
+        <view class="nutrition-item">
+          <view class="nutrition-icon protein"></view>
+          <text class="nutrition-label">蛋白质</text>
+          <text class="nutrition-value">{{nutritionStats.protein}}g</text>
+        </view>
+        <view class="nutrition-item">
+          <view class="nutrition-icon fat"></view>
+          <text class="nutrition-label">脂肪</text>
+          <text class="nutrition-value">{{nutritionStats.fat}}g</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷功能区 -->
+    <view class="quick-actions">
+      <view class="action-row">
+        <view class="action-card" bindtap="navigateToFoodDiary">
+          <view class="action-icon diary"></view>
+          <text class="action-title">日记&月记</text>
+          <text class="action-subtitle">健康打卡习惯养成</text>
+        </view>
+        <view class="action-card" bindtap="navigateToCustomMeal">
+          <view class="action-icon custom"></view>
+          <text class="action-title">食谱定制</text>
+          <text class="action-subtitle">想吃什么都想"瘦"</text>
+        </view>
+      </view>
+      
+      <view class="action-row">
+        <view class="action-card" bindtap="navigateToIntermittentFasting">
+          <view class="action-icon fasting"></view>
+          <text class="action-title">轻断食</text>
+          <text class="action-subtitle">热门计划任你选</text>
+        </view>
+        <view class="action-card" bindtap="navigateToAINutritionist">
+          <view class="action-icon ai"></view>
+          <text class="action-title">AI营养师</text>
+          <text class="action-subtitle">你的私人营养专家</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 体重趋势卡片 -->
+    <view class="weight-card">
+      <view class="card-header">
+        <text class="card-title">体重趋势</text>
+        <text class="card-subtitle">一目了然</text>
+      </view>
+      
+      <view class="weight-display">
+        <view class="current-weight">
+          <text class="weight-number">{{currentWeight}}</text>
+          <text class="weight-unit">kg</text>
+        </view>
+        <view class="weight-change">
+          <text class="change-text {{weightChange >= 0 ? 'positive' : 'negative'}}">
+            {{weightChange >= 0 ? '+' : ''}}{{weightChange}}kg
+          </text>
+        </view>
+      </view>
+      
+      <view class="bmi-info">
+        <text class="bmi-label">BMI指数</text>
+        <text class="bmi-value">{{bmiValue}}</text>
+      </view>
+      
+      <!-- BMI指示条 -->
+      <view class="bmi-indicator">
+        <view class="bmi-bar">
+          <view class="bmi-pointer" style="left: {{bmiPercentage}}%;"></view>
+        </view>
+        <view class="bmi-labels">
+          <text class="bmi-label-item">偏瘦</text>
+          <text class="bmi-label-item">正常</text>
+          <text class="bmi-label-item">偏胖</text>
+          <text class="bmi-label-item">肥胖</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI功能卡片 -->
+    <view class="ai-features">
+      <view class="feature-card ar-recognition" bindtap="navigateToARRecognition">
+        <view class="feature-content">
+          <text class="feature-title">AI+AR热量识别</text>
+          <text class="feature-subtitle">热量更准&营养分析更全</text>
+          <view class="feature-icon ar"></view>
+        </view>
+        <image class="feature-bg" src="{{arBgImage}}" mode="aspectFill"></image>
+      </view>
+      
+      <view class="feature-card exercise-tracking" bindtap="navigateToExercise">
+        <view class="feature-content">
+          <text class="feature-title">支持多种运动</text>
+          <text class="feature-subtitle">语音输入快速记录</text>
+          <view class="feature-icon exercise"></view>
+        </view>
+        <image class="feature-bg" src="{{exerciseBgImage}}" mode="aspectFill"></image>
+      </view>
+    </view>
+
+    <!-- Apple Watch集成 -->
+    <view class="watch-integration" bindtap="navigateToWatchSync">
+      <view class="watch-content">
+        <view class="watch-info">
+          <text class="watch-title">你的 Apple Watch</text>
+          <text class="watch-subtitle">贴身健康搭子</text>
+        </view>
+        <view class="watch-stats">
+          <view class="watch-stat">
+            <text class="stat-label">运动目标</text>
+            <text class="stat-value">{{watchStats.activityGoal}}/{{watchStats.activityTarget}}kcal</text>
+          </view>
+          <view class="watch-stat">
+            <text class="stat-label">今天游泳</text>
+            <text class="stat-value">{{watchStats.todaySwim}}km</text>
+          </view>
+        </view>
+      </view>
+      <image class="watch-image" src="{{watchImage}}" mode="aspectFill"></image>
+    </view>
+
+    <!-- 推荐食谱 -->
+    <view class="recommended-recipes">
+      <view class="section-header">
+        <text class="section-title">减脂食谱</text>
+        <text class="section-subtitle">营养师精心搭配&AI定制</text>
+        <text class="see-more" bindtap="navigateToRecipes">查看更多</text>
+      </view>
+      
+      <scroll-view class="recipe-scroll" scroll-x="true">
+        <view class="recipe-item" wx:for="{{recommendedRecipes}}" wx:key="id" bindtap="viewRecipeDetail" data-id="{{item.id}}">
+          <image class="recipe-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="recipe-info">
+            <text class="recipe-name">{{item.name}}</text>
+            <text class="recipe-calories">{{item.calories}}kcal</text>
+            <view class="recipe-nutrients">
+              <text class="nutrient">碳水{{item.carbs}}g</text>
+              <text class="nutrient">蛋白质{{item.protein}}g</text>
+              <text class="nutrient">脂肪{{item.fat}}g</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 底部间距 -->
+    <view class="bottom-spacing"></view>
+  </scroll-view>
+
+  <!-- 底部导航栏占位 -->
+  <view class="tab-bar-placeholder"></view>
+</view>

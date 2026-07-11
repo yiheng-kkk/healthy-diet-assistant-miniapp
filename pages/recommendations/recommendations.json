@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "每日推荐",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "interaction-bar": "../../components/InteractionBar"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "交互体验演示",
+  "usingComponents": {
+    "loading-state": "/components/LoadingState/LoadingState",
+    "feedback-toast": "/components/FeedbackToast/FeedbackToast",
+    "enhanced-input": "/components/EnhancedInput/EnhancedInput"
+  }
+}

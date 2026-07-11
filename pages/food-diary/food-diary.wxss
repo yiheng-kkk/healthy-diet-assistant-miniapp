@@ -1,0 +1,356 @@
+/* pages/food-diary/food-diary.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.status-bar {
+  width: 100%;
+  background: transparent;
+}
+
+/* 导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  color: #ffffff;
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  min-width: 100rpx;
+}
+
+.nav-right {
+  justify-content: flex-end;
+}
+
+.nav-icon {
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.nav-center {
+  text-align: center;
+  flex: 1;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  display: block;
+}
+
+.nav-subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-date {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+/* 主要内容 */
+.main-content {
+  height: calc(100vh - 140rpx);
+  background: #ffffff;
+  border-radius: 40rpx 40rpx 0 0;
+  margin-top: 40rpx;
+  padding: 40rpx 32rpx 0 32rpx;
+}
+
+/* 日期选择器 */
+.date-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.date-number {
+  font-size: 120rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1;
+}
+
+.date-year {
+  font-size: 32rpx;
+  color: #666;
+  margin-left: 16rpx;
+}
+
+.date-action {
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 16rpx 24rpx;
+  border-radius: 24rpx;
+}
+
+.action-text {
+  font-size: 28rpx;
+  color: #333;
+  margin-right: 8rpx;
+}
+
+.action-icon {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 周历 */
+.week-calendar {
+  margin-bottom: 40rpx;
+}
+
+.weekday-headers {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.weekday {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  width: 80rpx;
+}
+
+.date-grid {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.date-item {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40rpx;
+  position: relative;
+  margin-bottom: 16rpx;
+}
+
+.date-item.today {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.date-item.today .date-text {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.date-text {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.record-indicator {
+  position: absolute;
+  bottom: 8rpx;
+  width: 8rpx;
+  height: 8rpx;
+  background: #00b894;
+  border-radius: 50%;
+}
+
+/* 食物记录网格 */
+.food-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.food-item {
+  width: calc((100% - 64rpx) / 5);
+  height: 120rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.food-image {
+  width: 100%;
+  height: 100%;
+}
+
+.add-food-item {
+  width: calc((100% - 64rpx) / 5);
+  height: 120rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: #ddd;
+}
+
+/* 今日记录详情 */
+.daily-record {
+  display: flex;
+  gap: 32rpx;
+}
+
+.record-date {
+  text-align: center;
+  min-width: 120rpx;
+}
+
+.date-large {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  line-height: 1;
+}
+
+.date-small {
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+.record-content {
+  flex: 1;
+}
+
+/* 食物详情卡片 */
+.food-detail-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.food-detail-image {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.food-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.food-description {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.food-note {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.food-source {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.food-quote {
+  font-size: 28rpx;
+  color: #333;
+  font-style: italic;
+  display: block;
+}
+
+.calorie-badge {
+  position: absolute;
+  top: 32rpx;
+  right: 32rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.calorie-text {
+  font-size: 20rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.calorie-number {
+  font-size: 16rpx;
+  color: #666;
+}
+
+/* 记录统计 */
+.record-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.stat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+}
+
+.stat-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.stat-icon.water {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+}
+
+.stat-icon.exercise {
+  background: linear-gradient(135deg, #fd79a8, #e84393);
+}
+
+.stat-label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  min-width: 80rpx;
+}
+
+.stat-value {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* 底部间距 */
+.bottom-spacing {
+  height: 120rpx;
+}

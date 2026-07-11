@@ -1,0 +1,214 @@
+<!--pages/recommendations/detail.wxml-->
+<view class="container" wx:if="{{!loading && recommendation}}">
+  <!-- 头部图片区域 -->
+  <view class="header-section">
+    <view class="image-container">
+      <image 
+        class="dish-image" 
+        src="{{recommendation.imageUrl}}" 
+        mode="aspectFill" 
+        bindtap="previewImage"
+        binderror="onImageError"
+        wx:if="{{!imageError}}"
+      ></image>
+      <!-- 图片加载失败时的占位符 -->
+      <view class="image-placeholder" wx:if="{{imageError}}">
+        <text class="placeholder-icon">🍽️</text>
+        <text class="placeholder-text">图片暂不可用</text>
+      </view>
+      <view class="image-overlay">
+        <view class="back-btn" bindtap="goBack">
+          <text class="back-icon">←</text>
+        </view>
+        <view class="action-buttons">
+          <view class="action-btn {{userFeedback.liked ? 'liked' : ''}}" bindtap="toggleLike">
+            <text class="action-icon">{{userFeedback.liked ? '❤️' : '🤍'}}</text>
+          </view>
+          <button class="action-btn" open-type="share">
+            <text class="action-icon">📤</text>
+          </button>
+        </view>
+      </view>
+      <view class="meal-type-badge">{{recommendation.mealType}}</view>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="basic-info card">
+    <view class="dish-title">{{recommendation.dishName}}</view>
+    <view class="dish-description">{{recommendation.description}}</view>
+    
+    <view class="quick-info">
+      <view class="info-item">
+        <text class="info-icon">⏱️</text>
+        <text class="info-text">{{recommendation.preparationTime}}分钟</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">👨‍🍳</text>
+        <text class="info-text">{{recommendation.difficulty}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">🍽️</text>
+        <text class="info-text">{{recommendation.servings}}人份</text>
+      </view>
+    </view>
+
+    <view class="tags-section">
+      <text class="tag" wx:for="{{recommendation.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 营养信息 -->
+  <view class="nutrition-section card">
+    <view class="section-header">
+      <text class="section-title">营养成分</text>
+      <view class="toggle-btn" bindtap="toggleNutritionChart">
+        <text class="toggle-text">{{showNutritionChart ? '收起' : '详细'}}</text>
+        <text class="toggle-icon">{{showNutritionChart ? '▲' : '▼'}}</text>
+      </view>
+    </view>
+    
+    <!-- 主要营养素 -->
+    <view class="main-nutrition">
+      <view class="nutrition-item">
+        <view class="nutrition-circle calories">
+          <text class="nutrition-value">{{recommendation.calories}}</text>
+          <text class="nutrition-unit">kcal</text>
+        </view>
+        <text class="nutrition-label">热量</text>
+      </view>
+      <view class="nutrition-item">
+        <view class="nutrition-circle protein">
+          <text class="nutrition-value">{{recommendation.protein}}</text>
+          <text class="nutrition-unit">g</text>
+        </view>
+        <text class="nutrition-label">蛋白质</text>
+      </view>
+      <view class="nutrition-item">
+        <view class="nutrition-circle fat">
+          <text class="nutrition-value">{{recommendation.fat}}</text>
+          <text class="nutrition-unit">g</text>
+        </view>
+        <text class="nutrition-label">脂肪</text>
+      </view>
+      <view class="nutrition-item">
+        <view class="nutrition-circle carbs">
+          <text class="nutrition-value">{{recommendation.carbohydrates}}</text>
+          <text class="nutrition-unit">g</text>
+        </view>
+        <text class="nutrition-label">碳水</text>
+      </view>
+    </view>
+
+    <!-- 详细营养信息 -->
+    <view class="detailed-nutrition" wx:if="{{showNutritionChart}}">
+      <view class="nutrition-row">
+        <text class="nutrition-name">膳食纤维</text>
+        <text class="nutrition-amount">{{recommendation.fiber}}g</text>
+      </view>
+      <view class="nutrition-row">
+        <text class="nutrition-name">糖分</text>
+        <text class="nutrition-amount">{{recommendation.sugar}}g</text>
+      </view>
+      <view class="nutrition-row">
+        <text class="nutrition-name">钠</text>
+        <text class="nutrition-amount">{{recommendation.sodium}}mg</text>
+      </view>
+      
+      <!-- 维生素 -->
+      <view class="nutrition-category">
+        <text class="category-title">维生素</text>
+        <view class="nutrition-row" wx:for="{{recommendation.nutritionDetails.vitamins}}" wx:key="*this" wx:for-index="key" wx:for-item="value">
+          <text class="nutrition-name">{{key}}</text>
+          <text class="nutrition-amount">{{value}}</text>
+        </view>
+      </view>
+      
+      <!-- 矿物质 -->
+      <view class="nutrition-category">
+        <text class="category-title">矿物质</text>
+        <view class="nutrition-row" wx:for="{{recommendation.nutritionDetails.minerals}}" wx:key="*this" wx:for-index="key" wx:for-item="value">
+          <text class="nutrition-name">{{key}}</text>
+          <text class="nutrition-amount">{{value}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 食材清单 -->
+  <view class="ingredients-section card">
+    <view class="section-title">食材清单</view>
+    <view class="ingredients-list">
+      <view class="ingredient-item" wx:for="{{recommendation.ingredients}}" wx:key="name">
+        <view class="ingredient-info">
+          <text class="ingredient-name">{{item.name}}</text>
+          <text class="ingredient-amount">{{item.amount}}</text>
+        </view>
+        <text class="ingredient-calories">{{item.calories}}kcal</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 制作步骤 -->
+  <view class="instructions-section card">
+    <view class="section-title">制作步骤</view>
+    <view class="instructions-list">
+      <view class="instruction-item" wx:for="{{recommendation.instructions}}" wx:key="*this" wx:for-index="index">
+        <view class="step-number">{{index + 1}}</view>
+        <text class="step-content">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康益处 -->
+  <view class="benefits-section card">
+    <view class="section-title">健康益处</view>
+    <view class="benefits-list">
+      <view class="benefit-item" wx:for="{{recommendation.healthBenefits}}" wx:key="*this">
+        <text class="benefit-icon">✓</text>
+        <text class="benefit-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 小贴士 -->
+  <view class="tips-section card" wx:if="{{recommendation.tips && recommendation.tips.length > 0}}">
+    <view class="section-title">小贴士</view>
+    <view class="tips-list">
+      <view class="tip-item" wx:for="{{recommendation.tips}}" wx:key="*this">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 互动操作栏 -->
+  <view class="interaction-section">
+    <interaction-bar 
+      recommendation-id="{{recommendation.id}}"
+      recommendation-type="dish"
+      initial-liked="{{userFeedback.liked}}"
+      show-comment="{{true}}"
+      show-share="{{true}}"
+      show-rating="{{true}}"
+      bind:like="onInteractionLike"
+      bind:comment="onInteractionComment"
+      bind:share="onInteractionShare"
+      bind:rating="onInteractionRating"
+    ></interaction-bar>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-actions">
+    <button class="action-button primary" bindtap="addToRecord">
+      <text class="button-icon">➕</text>
+      添加到饮食记录
+    </button>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>

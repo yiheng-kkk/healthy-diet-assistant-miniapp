@@ -1,0 +1,301 @@
+/* components/InteractionBar.wxss */
+
+.interaction-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 20rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+}
+
+.interaction-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  background: transparent;
+  border: none;
+  font-size: inherit;
+}
+
+.interaction-item:active {
+  background: rgba(0, 0, 0, 0.05);
+  transform: scale(0.95);
+}
+
+.interaction-item.btn-feedback {
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.share-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 12rpx 16rpx !important;
+  margin: 0 !important;
+  line-height: inherit !important;
+}
+
+.share-btn::after {
+  border: none !important;
+}
+
+.interaction-icon {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, 0.1);
+  transition: all 0.3s ease;
+}
+
+.interaction-icon.liked {
+  background: rgba(255, 107, 107, 0.2);
+  animation: heartbeat 0.6s ease-in-out;
+}
+
+.interaction-icon .icon {
+  font-size: 28rpx;
+}
+
+.interaction-text {
+  font-size: 22rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 心跳动画 */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20rpx;
+  margin: 40rpx;
+  max-width: 600rpx;
+  width: 100%;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 24rpx;
+  cursor: pointer;
+}
+
+.modal-close:active {
+  background: #e0e0e0;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx 30rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.modal-footer .btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.btn-outline {
+  background: #fff;
+  color: #666;
+  border: 2rpx solid #ddd !important;
+}
+
+.btn-outline:active {
+  background: #f5f5f5;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1677FF, #52C41A);
+  color: #fff;
+}
+
+.btn-primary:active {
+  background: linear-gradient(135deg, #388E3C, #1677FF);
+}
+
+.btn-primary:disabled {
+  background: #ccc !important;
+  color: #999 !important;
+}
+
+/* 评论弹窗样式 */
+.comment-modal {
+  max-height: 60vh;
+}
+
+.comment-input {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx;
+  border: 2rpx solid #eee;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  resize: none;
+  background: #fafafa;
+}
+
+.comment-input:focus {
+  border-color: #1677FF;
+  background: #fff;
+}
+
+.comment-counter {
+  text-align: right;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+/* 评分弹窗样式 */
+.rating-modal {
+  max-height: 50vh;
+}
+
+.rating-stars {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.star {
+  font-size: 60rpx;
+  color: #ddd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.star.active {
+  color: #FFD700;
+  transform: scale(1.1);
+}
+
+.star:active {
+  transform: scale(0.9);
+}
+
+.rating-text {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(100rpx);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式适配 */
+@media (max-width: 400px) {
+  .interaction-bar {
+    padding: 15rpx;
+  }
+  
+  .interaction-item {
+    padding: 8rpx 12rpx;
+  }
+  
+  .interaction-icon {
+    width: 40rpx;
+    height: 40rpx;
+  }
+  
+  .interaction-icon .icon {
+    font-size: 24rpx;
+  }
+  
+  .interaction-text {
+    font-size: 20rpx;
+  }
+  
+  .modal-content {
+    margin: 20rpx;
+  }
+  
+  .modal-header,
+  .modal-body {
+    padding: 20rpx;
+  }
+  
+  .modal-footer {
+    padding: 15rpx 20rpx 20rpx;
+  }
+}

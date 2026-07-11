@@ -1,0 +1,21 @@
+{
+  "name": "healthy-diet-assistant-cloud",
+  "version": "1.0.0",
+  "description": "健康饮食助手云函数",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "cloud",
+    "health",
+    "diet"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

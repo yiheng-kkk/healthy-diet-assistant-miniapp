@@ -1,0 +1,179 @@
+<!--pages/reports/reports.wxml-->
+<view class="container">
+  <!-- 时间范围选择 -->
+  <view class="time-range-selector card">
+    <view class="card-body">
+      <view class="range-tabs">
+        <view class="range-tab {{selectedRange === item.value ? 'active' : ''}}" 
+              wx:for="{{timeRanges}}" 
+              wx:key="value" 
+              bindtap="selectTimeRange" 
+              data-value="{{item.value}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康评分 -->
+  <view class="health-score" wx:if="{{healthScore.totalScore}}">
+    <view class="section-title">健康评分</view>
+    <view class="score-card card">
+      <view class="card-body">
+        <view class="score-circle">
+          <view class="score-value">{{healthScore.totalScore}}</view>
+          <view class="score-grade">{{healthScore.grade.label}}</view>
+        </view>
+        <view class="score-description">{{healthScore.grade.description}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 营养摄入概览 -->
+  <view class="nutrition-overview">
+    <view class="section-title">
+      营养摄入概览
+      <view class="section-action" bindtap="viewNutritionDetail">详情</view>
+    </view>
+    <view class="overview-cards">
+      <view class="overview-card card">
+        <view class="card-body">
+          <view class="overview-value">{{nutritionOverview.avgCalories || 0}}</view>
+          <view class="overview-label">平均热量(kcal/天)</view>
+          <view class="overview-trend {{nutritionOverview.caloriesTrend >= 0 ? 'up' : 'down'}}" wx:if="{{nutritionOverview.caloriesTrend}}">
+            {{nutritionOverview.caloriesTrend >= 0 ? '↗' : '↘'}} {{Math.abs(nutritionOverview.caloriesTrend)}}%
+          </view>
+        </view>
+      </view>
+      
+      <view class="overview-card card">
+        <view class="card-body">
+          <view class="overview-value">{{nutritionOverview.avgProtein || 0}}</view>
+          <view class="overview-label">平均蛋白质(g/天)</view>
+          <view class="overview-trend {{nutritionOverview.proteinTrend >= 0 ? 'up' : 'down'}}" wx:if="{{nutritionOverview.proteinTrend}}">
+            {{nutritionOverview.proteinTrend >= 0 ? '↗' : '↘'}} {{Math.abs(nutritionOverview.proteinTrend)}}%
+          </view>
+        </view>
+      </view>
+
+      <view class="overview-card card">
+        <view class="card-body">
+          <view class="overview-value">{{nutritionOverview.avgFiber || 0}}</view>
+          <view class="overview-label">平均纤维(g/天)</view>
+          <view class="overview-trend {{nutritionOverview.fiberTrend >= 0 ? 'up' : 'down'}}" wx:if="{{nutritionOverview.fiberTrend}}">
+            {{nutritionOverview.fiberTrend >= 0 ? '↗' : '↘'}} {{Math.abs(nutritionOverview.fiberTrend)}}%
+          </view>
+        </view>
+      </view>
+
+      <view class="overview-card card">
+        <view class="card-body">
+          <view class="overview-value">{{nutritionOverview.avgVitaminC || 0}}</view>
+          <view class="overview-label">平均维C(mg/天)</view>
+          <view class="overview-trend {{nutritionOverview.vitaminCTrend >= 0 ? 'up' : 'down'}}" wx:if="{{nutritionOverview.vitaminCTrend}}">
+            {{nutritionOverview.vitaminCTrend >= 0 ? '↗' : '↘'}} {{Math.abs(nutritionOverview.vitaminCTrend)}}%
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 饮食习惯分析 -->
+  <view class="diet-analysis">
+    <view class="section-title">饮食习惯分析</view>
+    <view class="analysis-card card">
+      <view class="card-body">
+        <view class="analysis-item">
+          <view class="analysis-label">记录天数</view>
+          <view class="analysis-value">{{dietAnalysis.recordDays || 0}}天</view>
+        </view>
+        <view class="analysis-item">
+          <view class="analysis-label">记录总数</view>
+          <view class="analysis-value">{{dietAnalysis.totalRecords || 0}}条</view>
+        </view>
+        <view class="analysis-item">
+          <view class="analysis-label">平均每日记录</view>
+          <view class="analysis-value">{{dietAnalysis.averageDailyRecords || 0}}条</view>
+        </view>
+        <view class="analysis-item" wx:if="{{dietAnalysis.mostFrequentMeal}}">
+          <view class="analysis-label">最常记录餐次</view>
+          <view class="analysis-value">{{dietAnalysis.mostFrequentMeal}}</view>
+        </view>
+        <view class="analysis-item" wx:if="{{dietAnalysis.favoriteIngredient}}">
+          <view class="analysis-label">最爱食材</view>
+          <view class="analysis-value">{{dietAnalysis.favoriteIngredient}}</view>
+        </view>
+        <view class="analysis-item" wx:if="{{dietAnalysis.habitScore}}">
+          <view class="analysis-label">饮食规律性</view>
+          <view class="analysis-value">{{dietAnalysis.habitScore}}分</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康建议 -->
+  <view class="health-suggestions">
+    <view class="section-title">健康建议</view>
+    <view class="suggestions-list">
+      <view class="suggestion-item card" wx:for="{{healthSuggestions}}" wx:key="id">
+        <view class="card-body">
+          <view class="suggestion-icon">{{item.icon}}</view>
+          <view class="suggestion-content">
+            <view class="suggestion-title">{{item.title}}</view>
+            <view class="suggestion-desc">{{item.description}}</view>
+          </view>
+          <view class="suggestion-priority priority-{{item.priority}}">
+            {{item.priorityText}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 营养趋势图表 -->
+  <view class="nutrition-chart">
+    <view class="section-title">
+      营养趋势
+      <view class="section-action" bindtap="viewTrendDetail">详情</view>
+    </view>
+    <view class="chart-container card">
+      <view class="card-body">
+        <view class="chart-placeholder" wx:if="{{!chartData.calorieTrend || !chartData.calorieTrend.data || chartData.calorieTrend.data.length === 0}}">
+          <view class="chart-icon">📊</view>
+          <view class="chart-text">暂无趋势数据</view>
+        </view>
+        <view class="simple-chart" wx:else>
+          <view class="chart-title">每日热量摄入趋势</view>
+          <view class="trend-line">
+            <view class="trend-point" 
+                  wx:for="{{chartData.calorieTrend.data}}" 
+                  wx:key="date"
+                  style="left: {{index / (chartData.calorieTrend.data.length - 1) * 100}}%">
+              <view class="point-value">{{item.calories}}</view>
+              <view class="point-date">{{item.date.slice(-5)}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <view class="action-buttons">
+      <button class="btn btn-outline" bindtap="refreshReport" disabled="{{loading}}">
+        {{loading ? '生成中...' : '刷新报告'}}
+      </button>
+      <button class="btn btn-outline" bindtap="shareReport" disabled="{{!reportData}}">分享报告</button>
+      <button class="btn btn-primary" bindtap="exportReport" disabled="{{!reportData}}">导出报告</button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && !reportData && healthSuggestions.length === 0}}">
+    <view class="empty-icon">📊</view>
+    <view class="empty-text">暂无报告数据</view>
+    <view class="empty-desc">开始记录饮食，生成您的专属营养报告</view>
+    <button class="btn btn-primary" bindtap="navigateToRecord">开始记录</button>
+  </view>
+</view>

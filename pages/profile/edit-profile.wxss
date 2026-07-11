@@ -1,0 +1,512 @@
+/* pages/profile/edit-profile.wxss */
+
+.page-header {
+  text-align: center;
+  padding: 40rpx 20rpx;
+  background: linear-gradient(135deg, #1677FF 0%, #0958D9 100%);
+  color: white;
+  margin-bottom: 30rpx;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.section {
+  background: white;
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 30rpx 30rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #666;
+  padding: 0 30rpx 20rpx;
+  margin-top: -10rpx;
+}
+
+.form-group {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f8f9fa;
+  position: relative;
+}
+
+.form-group:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.form-label.required::after {
+  content: '*';
+  color: #f44336;
+  margin-left: 5rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background-color: #fff;
+}
+
+.form-input.error {
+  border-color: #f44336;
+}
+
+.form-input:focus {
+  border-color: #1677FF;
+}
+
+.form-hint {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 10rpx;
+  position: absolute;
+  right: 40rpx;
+  top: 75rpx;
+}
+
+.error-text {
+  font-size: 24rpx;
+  color: #f44336;
+  margin-top: 10rpx;
+}
+
+/* 头像组件 */
+.avatar-group {
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.avatar-container {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  overflow: hidden;
+  border: 2rpx solid #e0e0e0;
+}
+
+.avatar-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.avatar-container:active .avatar-overlay {
+  opacity: 1;
+}
+
+.avatar-text {
+  color: white;
+  font-size: 22rpx;
+}
+
+/* 单选框组 */
+.radio-group {
+  display: flex;
+  gap: 30rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.radio-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 选择器 */
+.picker-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  background-color: #fff;
+}
+
+.picker-display.error {
+  border-color: #f44336;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* BMI显示 */
+.bmi-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  margin-top: 20rpx;
+}
+
+.bmi-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.bmi-value {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.bmi-status {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 手机号容器 */
+.phone-container {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.phone-btn {
+  flex-shrink: 0;
+  padding: 15rpx 30rpx;
+  font-size: 24rpx;
+}
+
+/* 复选框组 */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.checkbox-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 过敏信息容器 */
+.allergy-container,
+.dislike-container {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  padding: 20rpx;
+}
+
+.allergy-tags,
+.dislike-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 15rpx;
+  min-height: 40rpx;
+}
+
+.allergy-tag,
+.dislike-tag {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 15rpx;
+  background: #e8f5e8;
+  color: #1677FF;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.allergy-remove,
+.dislike-remove {
+  font-size: 20rpx;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 2rpx 6rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.allergy-input-container,
+.dislike-input-container {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.allergy-input,
+.dislike-input {
+  flex: 1;
+  padding: 15rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 6rpx;
+  font-size: 26rpx;
+}
+
+.allergy-add-btn,
+.dislike-add-btn {
+  flex-shrink: 0;
+  padding: 15rpx 25rpx;
+  font-size: 24rpx;
+}
+
+/* 用餐偏好 */
+.meal-preference-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.meal-preference-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15rpx 0;
+}
+
+.meal-preference-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 营养目标 */
+.nutrition-goal-container {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.nutrition-input {
+  flex: 1;
+  max-width: 200rpx;
+}
+
+.nutrition-unit {
+  font-size: 26rpx;
+  color: #666;
+  min-width: 60rpx;
+}
+
+.use-recommended {
+  flex-shrink: 0;
+  padding: 15rpx 25rpx;
+  font-size: 24rpx;
+}
+
+.nutrition-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.nutrition-goal-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 15rpx;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+}
+
+.nutrition-goal-label {
+  font-size: 24rpx;
+  color: #666;
+  min-width: 60rpx;
+}
+
+.nutrition-goal-input {
+  flex: 1;
+  padding: 10rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.nutrition-goal-unit {
+  font-size: 22rpx;
+  color: #999;
+  min-width: 40rpx;
+}
+
+/* 保存按钮 */
+.save-section {
+  padding: 30rpx 20rpx 50rpx;
+}
+
+.save-btn {
+  height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.save-btn[disabled] {
+  background-color: #ccc;
+  color: #999;
+}
+
+/* 资料完成度指示器 */
+.completeness-indicator {
+  background: white;
+  border-radius: 16rpx;
+  margin: 20rpx 20rpx 30rpx;
+  padding: 30rpx;
+}
+
+.completeness-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.completeness-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.completeness-percentage {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1677FF;
+}
+
+.completeness-bar {
+  height: 8rpx;
+  background: #f0f0f0;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.completeness-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #1677FF 0%, #0958D9 100%);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.completeness-tips {
+  margin-top: 15rpx;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 8rpx;
+}
+
+.tip-item .tip-icon {
+  color: #1677FF;
+  font-size: 20rpx;
+}
+
+.tip-item .tip-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 完成度提示 */
+.completeness-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 30rpx;
+  background: #fff3cd;
+  border: 1rpx solid #ffeaa7;
+  border-radius: 16rpx;
+  margin: 20rpx 20rpx 40rpx;
+}
+
+.tip-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.tip-content {
+  flex: 1;
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #856404;
+  margin-bottom: 8rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #856404;
+  line-height: 1.5;
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .nutrition-goals-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .checkbox-group {
+    flex-direction: column;
+  }
+  
+  .radio-group {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+}

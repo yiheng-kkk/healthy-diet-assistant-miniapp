@@ -1,0 +1,101 @@
+<!--pages/food-diary/food-diary.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar" style="height: {{deviceInfo.statusBarHeight}}px;"></view>
+  
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-icon">‹</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">日记</text>
+      <text class="nav-subtitle">月记</text>
+    </view>
+    <view class="nav-right">
+      <text class="nav-date">4月</text>
+      <text class="nav-icon">▼</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <scroll-view class="main-content" scroll-y="true">
+    <!-- 日期选择器 -->
+    <view class="date-selector">
+      <view class="date-number">04</view>
+      <view class="date-year">2024</view>
+      <view class="date-action">
+        <text class="action-text">分享</text>
+        <text class="action-icon">↗</text>
+      </view>
+    </view>
+
+    <!-- 周历 -->
+    <view class="week-calendar">
+      <view class="weekday-headers">
+        <text class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="date-grid">
+        <view class="date-item {{item.isToday ? 'today' : ''}} {{item.hasRecord ? 'has-record' : ''}}" 
+              wx:for="{{dateList}}" wx:key="date" 
+              bindtap="selectDate" data-date="{{item.date}}">
+          <text class="date-text">{{item.date}}</text>
+          <view class="record-indicator" wx:if="{{item.hasRecord}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 食物记录网格 -->
+    <view class="food-grid">
+      <view class="food-item" wx:for="{{foodRecords}}" wx:key="id" bindtap="viewFoodDetail" data-id="{{item.id}}">
+        <image class="food-image" src="{{item.image}}" mode="aspectFill"></image>
+      </view>
+      <view class="add-food-item" bindtap="addFood">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+
+    <!-- 今日记录详情 -->
+    <view class="daily-record">
+      <view class="record-date">
+        <text class="date-large">28</text>
+        <text class="date-small">今天</text>
+      </view>
+      
+      <view class="record-content">
+        <!-- 食物详情卡片 -->
+        <view class="food-detail-card">
+          <image class="food-detail-image" src="/images/chad-montano-lP5MCM6nZ5A-unsplash.jpg" mode="aspectFill"></image>
+          <view class="food-detail-info">
+            <text class="food-name">色拉菜平菇</text>
+            <text class="food-description">但是一定要选择好天气！</text>
+            <text class="food-note">小小平菇，不算什么～</text>
+            <text class="food-source">To Yagoo.</text>
+            <text class="food-quote">"如果生活一定要留下一个人，那一定是日记"</text>
+          </view>
+          <view class="calorie-badge">
+            <text class="calorie-text">Cal</text>
+            <text class="calorie-number">热量</text>
+          </view>
+        </view>
+
+        <!-- 记录统计 -->
+        <view class="record-stats">
+          <view class="stat-item">
+            <view class="stat-icon water"></view>
+            <text class="stat-label">饮水</text>
+            <text class="stat-value">记得每天喝满8杯水（约2L），有助于新陈代谢！</text>
+          </view>
+          <view class="stat-item">
+            <view class="stat-icon exercise"></view>
+            <text class="stat-label">运动</text>
+            <text class="stat-value">今日目标成功+1，明天试试10分钟快走吧</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部间距 -->
+    <view class="bottom-spacing"></view>
+  </scroll-view>
+</view>

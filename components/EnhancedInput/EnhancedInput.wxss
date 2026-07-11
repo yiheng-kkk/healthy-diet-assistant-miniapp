@@ -1,0 +1,326 @@
+/* components/EnhancedInput/EnhancedInput.wxss */
+@import '/styles/animations.wxss';
+@import '/styles/icons.wxss';
+
+.input-container {
+  margin-bottom: 32rpx;
+}
+
+/* ==================== 标签样式 ==================== */
+.input-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.label-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.label-required {
+  color: var(--error-color);
+  margin-left: 4rpx;
+  font-size: 28rpx;
+}
+
+/* ==================== 输入框容器 ==================== */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-primary);
+  border: 2rpx solid var(--border-color);
+  border-radius: var(--radius-medium);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.input-wrapper.input-focused {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4rpx rgba(76, 175, 80, 0.1);
+  transform: translateY(-2rpx);
+}
+
+.input-wrapper.input-error {
+  border-color: var(--error-color);
+  animation: shake 0.6s ease-in-out;
+}
+
+.input-wrapper.input-error.input-focused {
+  box-shadow: 0 0 0 4rpx rgba(244, 67, 54, 0.1);
+}
+
+.input-wrapper.input-success {
+  border-color: var(--success-color);
+}
+
+.input-wrapper.input-success.input-focused {
+  box-shadow: 0 0 0 4rpx rgba(76, 175, 80, 0.1);
+}
+
+.input-wrapper.input-disabled {
+  background: var(--bg-secondary);
+  border-color: var(--divider-color);
+  opacity: 0.6;
+}
+
+/* ==================== 尺寸样式 ==================== */
+.input-wrapper.input-small {
+  min-height: 64rpx;
+}
+
+.input-wrapper.input-small .input-field {
+  padding: 12rpx 16rpx;
+  font-size: 26rpx;
+}
+
+.input-wrapper.input-medium {
+  min-height: 80rpx;
+}
+
+.input-wrapper.input-medium .input-field {
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+}
+
+.input-wrapper.input-large {
+  min-height: 96rpx;
+}
+
+.input-wrapper.input-large .input-field {
+  padding: 20rpx 24rpx;
+  font-size: 32rpx;
+}
+
+/* ==================== 输入框样式 ==================== */
+.input-field {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.input-field::placeholder {
+  color: var(--text-disabled);
+}
+
+.textarea-field {
+  min-height: 120rpx;
+  resize: none;
+  padding-top: 20rpx !important;
+  padding-bottom: 20rpx !important;
+}
+
+/* ==================== 图标样式 ==================== */
+.input-prefix,
+.input-suffix,
+.input-clear,
+.input-password-toggle,
+.input-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+}
+
+.input-prefix {
+  margin-left: 16rpx;
+  color: var(--text-secondary);
+}
+
+.input-suffix {
+  margin-right: 16rpx;
+  color: var(--text-secondary);
+}
+
+.input-clear,
+.input-password-toggle {
+  margin-right: 8rpx;
+  color: var(--text-disabled);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+}
+
+.input-clear:active,
+.input-password-toggle:active {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-secondary);
+  transform: scale(0.9);
+}
+
+.input-status {
+  margin-right: 16rpx;
+}
+
+.input-status .icon {
+  font-size: 32rpx;
+}
+
+.input-error .input-status .icon {
+  color: var(--error-color);
+}
+
+.input-success .input-status .icon {
+  color: var(--success-color);
+}
+
+.input-prefix .icon,
+.input-suffix .icon,
+.input-clear .icon,
+.input-password-toggle .icon {
+  font-size: 28rpx;
+}
+
+/* ==================== 底部信息区域 ==================== */
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 8rpx;
+  min-height: 32rpx;
+}
+
+.input-message {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.4;
+  animation: slideInUp 0.3s ease-out;
+}
+
+.error-message {
+  color: var(--error-color);
+}
+
+.success-message {
+  color: var(--success-color);
+}
+
+.help-message {
+  color: var(--text-disabled);
+}
+
+.input-count {
+  font-size: 24rpx;
+  color: var(--text-disabled);
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* ==================== 必填标识 ==================== */
+.input-required .input-wrapper::before {
+  content: '';
+  position: absolute;
+  left: -2rpx;
+  top: -2rpx;
+  bottom: -2rpx;
+  width: 4rpx;
+  background: var(--error-color);
+  border-radius: 2rpx 0 0 2rpx;
+  opacity: 0.3;
+}
+
+/* ==================== 动画效果 ==================== */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-4rpx);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(4rpx);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 响应式适配 ==================== */
+@media (max-width: 400px) {
+  .input-wrapper.input-small {
+    min-height: 60rpx;
+  }
+  
+  .input-wrapper.input-medium {
+    min-height: 72rpx;
+  }
+  
+  .input-wrapper.input-large {
+    min-height: 88rpx;
+  }
+  
+  .input-wrapper.input-small .input-field {
+    padding: 10rpx 14rpx;
+    font-size: 24rpx;
+  }
+  
+  .input-wrapper.input-medium .input-field {
+    padding: 14rpx 18rpx;
+    font-size: 26rpx;
+  }
+  
+  .input-wrapper.input-large .input-field {
+    padding: 18rpx 22rpx;
+    font-size: 30rpx;
+  }
+  
+  .input-prefix,
+  .input-suffix,
+  .input-clear,
+  .input-password-toggle,
+  .input-status {
+    width: 44rpx;
+    height: 44rpx;
+  }
+  
+  .input-prefix .icon,
+  .input-suffix .icon,
+  .input-clear .icon,
+  .input-password-toggle .icon {
+    font-size: 26rpx;
+  }
+  
+  .input-status .icon {
+    font-size: 28rpx;
+  }
+}
+
+/* ==================== 暗色模式支持 ==================== */
+@media (prefers-color-scheme: dark) {
+  .input-wrapper {
+    background: var(--bg-secondary);
+    border-color: #444;
+  }
+  
+  .input-wrapper.input-focused {
+    border-color: var(--primary-light);
+  }
+  
+  .input-wrapper.input-disabled {
+    background: #333;
+    border-color: #555;
+  }
+  
+  .input-field {
+    color: #fff;
+  }
+  
+  .input-field::placeholder {
+    color: #888;
+  }
+}
